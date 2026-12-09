@@ -1,0 +1,16 @@
+.page { padding: 70px clamp(24px, 7vw, 110px) 90px; background: var(--surface-fade), radial-gradient(ellipse at 80% 0, #103044, transparent 45%), #080e13; color: #fff; font: 400 17px/1.8 var(--font-body), Arial, sans-serif; }
+.page header, .page article, .page aside { max-width: 900px; margin-inline: auto; }
+.page header { margin-bottom: 60px; }
+.page h1 { color: #fff; font: 400 clamp(36px, 6vw, 64px)/1.06 var(--font-campaign-heading), Arial, sans-serif; text-transform: uppercase; letter-spacing: -.04em; margin: 0 0 25px; }
+.page h2 { color: #fff; font: 800 23px/1.3 var(--font-body), Arial, sans-serif; margin: 45px 0 18px; }
+.page h3 { color: #fff; font-size: 20px; }
+.page p, .page ul, .page ol { margin: 0 0 20px; }
+.page a { color: #80dcff; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.page a:focus-visible, .page button:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.page nav { display: flex; gap: 15px 25px; flex-wrap: wrap; margin-top: 30px; }
+.page section { scroll-margin-top: 100px; margin-bottom: 45px; }
+.page aside { margin-top: 65px; }
+.page strong { color: #fff; }
+
+.page header { position: static; z-index: auto; background: transparent; backdrop-filter: none; border: 0; }
+.page section, .page article, .page aside { background: transparent; }

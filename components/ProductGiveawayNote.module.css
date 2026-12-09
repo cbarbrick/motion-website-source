@@ -1,0 +1,12 @@
+.note { margin: 24px 0; padding: 20px; border-left: 4px solid #00c8ff; background: #00befe12; }
+.note h3 { margin: 0; color: #fff; font: 400 22px/1.15 var(--font-campaign-heading), sans-serif; text-transform: uppercase; }
+.note p { margin: 12px 0; color: #fff; font: 650 15px/1.5 var(--font-body), sans-serif; }
+.note a { color: #76deff; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.note .legal { margin-bottom: 0; font-size: 12px; }
+.compact { margin: 24px 0 0; padding: 18px 0 0; border-left: 0; border-top: 1px solid #ffffff1c; background: transparent; }
+.compact summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 28px; color: #fff; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; }
+.compact summary::-webkit-details-marker { display: none; }
+.compact summary > span { color: #76deff; font-size: 22px; }
+.compact[open] summary > span { transform: rotate(45deg); }
+.compact p { font-size: 14px; font-weight: 450; }
+.compact > a { font-size: 14px; }

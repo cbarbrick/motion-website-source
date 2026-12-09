@@ -1,0 +1,300 @@
+/* Shared by the local preview and the Shopify BSS form 32671.
+   Deliberately scoped: no other Shopify account, checkout or storefront styles. */
+body.motion-wholesale-theme,
+.motion-wholesale-theme :is(.header-wrapper, .footer, .utility-bar, .announcement-bar, .header__submenu, .menu-drawer) {
+  --color-background: 8, 14, 19;
+  --color-foreground: 243, 247, 249;
+  --color-link: 117, 221, 248;
+  --color-button: 0, 183, 235;
+  --color-button-text: 4, 25, 35;
+  color: #f3f7f9;
+  background: #080e13;
+  border: 0;
+}
+.motion-wholesale-theme .header__heading-logo { filter: brightness(0) invert(1); }
+.motion-wholesale-theme .header-wrapper { box-shadow: 0 12px 24px #080e13; }
+.motion-wholesale-theme .footer {
+  background: linear-gradient(#080e13, #0c1e29);
+  font-family: "Motion Wholesale", sans-serif;
+}
+.motion-wholesale-page {
+  background:
+    radial-gradient(ellipse at 9% 14%, #005c8247, transparent 39%),
+    radial-gradient(ellipse at 90% 64%, #00527526, transparent 40%),
+    #080e13;
+  color: #f3f7f9;
+  min-height: 100vh;
+}
+#bss-b2b-registration-form.motion-wholesale {
+  --mw-body: var(--font-body, "Motion Wholesale", sans-serif);
+  --mw-heading: var(--font-campaign-heading, "Motion Wholesale Display", sans-serif);
+  display: grid;
+  grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 100px);
+  width: min(1340px, 100%);
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 72px) 96px;
+  box-sizing: border-box;
+  font-family: var(--mw-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #f3f7f9;
+  letter-spacing: 0;
+}
+.motion-wholesale *, .motion-wholesale *::before, .motion-wholesale *::after { box-sizing: border-box; }
+.motion-wholesale .bss-b2b-registration-form-title {
+  position: sticky;
+  top: 132px;
+  text-align: left;
+  padding: 16px 0 0;
+  margin: 0;
+}
+.motion-wholesale .mw-eyebrow {
+  color: #70d8f4;
+  font: 700 12px/1.4 var(--mw-body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+.motion-wholesale .bss-b2b-registration-form-title h1 {
+  font: 400 clamp(40px, 4.25vw, 62px)/1.04 var(--mw-heading);
+  text-align: left !important;
+  text-transform: uppercase;
+  letter-spacing: -.04em;
+  margin: 0 0 28px;
+  color: #f3f7f9;
+}
+.motion-wholesale h1 span { color: #54d5f5; }
+.motion-wholesale .mw-intro {
+  font: 400 18px/1.65 var(--mw-body);
+  color: #b9c9d2;
+  max-width: 360px;
+  margin: 0;
+}
+.motion-wholesale .mw-steps {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 40px;
+  display: grid;
+  gap: 28px;
+}
+.motion-wholesale .mw-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  margin: 0;
+}
+.motion-wholesale .mw-steps b {
+  color: #60d7f5;
+  font: 700 13px/1.8 var(--mw-body);
+}
+.motion-wholesale .mw-steps strong { display: block; font-size: 16px; font-weight: 650; }
+.motion-wholesale .mw-steps p { margin: 5px 0 0; color: #9db2bf; font-size: 14px; line-height: 1.5; }
+.motion-wholesale .mw-signin { margin: 0; color: #9db2bf; font-size: 14px; }
+.motion-wholesale a { color: #75ddf8; text-underline-offset: 4px; }
+.motion-wholesale a:hover { color: #fff; }
+.motion-wholesale .mw-help { display: block; margin-top: 16px; font-size: 14px; }
+.motion-wholesale .bss-b2b-registration-form-content {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 40px);
+  background: linear-gradient(145deg, #12232fe8, #0d1820 55%, #10212b);
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 24px 90px #00000024;
+}
+.motion-wholesale .mw-form-heading { margin-bottom: 32px; }
+.motion-wholesale .mw-form-heading h2 {
+  font: 400 23px/1.3 var(--mw-heading);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  margin: 0 0 10px;
+  color: #f3f7f9;
+}
+.motion-wholesale .mw-form-heading p { color: #aec0cb; font-size: 14px; margin: 0; }
+.motion-wholesale #bss-b2b-register-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  color: #f3f7f9;
+  background: transparent;
+}
+.motion-wholesale #bss-b2b-register-form > .bss-b2b-rf-field {
+  min-width: 0;
+  width: 100% !important;
+  max-width: none !important;
+  grid-column: auto / span 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+}
+.motion-wholesale #bss-b2b-register-form > :is(.field-header, .field-file, .mw-full, .bss-b2b-rf-submit-button) {
+  grid-column: 1 / -1 !important;
+}
+.motion-wholesale #bss-b2b-register-form > .field-header {
+  padding: 30px 0 0 !important;
+  margin-top: 10px !important;
+  background: radial-gradient(ellipse at center, #2baac91a, transparent 70%) 0 0 / 100% 24px no-repeat;
+  text-align: left;
+}
+.motion-wholesale #bss-b2b-register-form > .field-header:first-child {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  background: none;
+}
+.motion-wholesale .field-header :is(h3, h4) {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: #f3f7f9;
+  font: 650 19px/1.4 var(--mw-body);
+  text-transform: none;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.motion-wholesale .field-header :is(h3, h4) span { color: #63d7f2; font-size: 12px; letter-spacing: .04em; font-weight: 700; }
+.motion-wholesale .field-header p { margin: 7px 0 0; color: #9eb6c4; font: 400 14px/1.5 var(--mw-body); }
+.motion-wholesale .label-field {
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  color: #d8e4eb !important;
+  font: 550 14px/1.5 var(--mw-body) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  margin: 0 0 9px !important;
+}
+.motion-wholesale .required { color: #70d8f4 !important; padding-left: 3px; }
+.motion-wholesale :is(input:not([type="hidden"]):not([type="submit"]), select, textarea) {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  min-height: 54px;
+  height: auto;
+  padding: 14px 16px !important;
+  border: 1px solid #536e7c !important;
+  border-radius: 9px !important;
+  background: #09151e !important;
+  color: #edf6fa !important;
+  font: 400 16px/1.5 var(--mw-body) !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+}
+.motion-wholesale input::placeholder { color: #8da5b4; opacity: 1; }
+.motion-wholesale :is(input, select, textarea):focus {
+  border-color: #63dcff !important;
+  outline: 2px solid #63dcff !important;
+  outline-offset: 3px;
+}
+.motion-wholesale :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid #63dcff;
+  outline-offset: 4px;
+}
+.motion-wholesale .password-input { position: relative; }
+.motion-wholesale .password-input input { padding-right: 56px !important; }
+.motion-wholesale .password-input :is(.show-password, .hide-password) {
+  position: absolute;
+  right: 8px;
+  top: 5px;
+  min-width: 44px;
+  height: 44px;
+  padding: 12px;
+  color: #bad1dc;
+  cursor: pointer;
+}
+.motion-wholesale .phone-country-select { min-height: 54px; border: 1px solid #536e7c; border-radius: 9px; background: #09151e; color: #fff; }
+.motion-wholesale .phone-country-select svg path { fill: #d8e4eb; }
+.motion-wholesale .phone-country-input-wrapper { position: relative; min-width: 0; }
+.motion-wholesale .phone-country-code { color: #d8e4eb; position: absolute; left: 14px; top: 16px; font: 400 16px/1.5 var(--mw-body); }
+.motion-wholesale .phone-country-input-wrapper input { padding-left: 48px !important; }
+.motion-wholesale :is(#country-list, .phone-country-list) {
+  background: #10232f !important; color: #e7f4f9 !important; border-radius: 8px;
+  max-height: 260px; overflow-y: auto; z-index: 5;
+}
+.motion-wholesale :is(#country-list, .phone-country-list) li:hover { background: #1d4257 !important; }
+.motion-wholesale input[type="file"] {
+  padding: 12px !important;
+  font-size: 13px !important;
+  background: linear-gradient(105deg, #143144, #0c1c28) !important;
+  min-height: 64px;
+  overflow: hidden;
+}
+.motion-wholesale input[type="file"]::file-selector-button {
+  border: 0;
+  border-radius: 6px;
+  background: #d8f3fc;
+  color: #09202c;
+  font: 650 13px/1.4 var(--mw-body);
+  padding: 11px 14px;
+  margin-right: 14px;
+  cursor: pointer;
+}
+.motion-wholesale .bss-message { display: block; color: #ffb8ad; font: 400 13px/1.5 var(--mw-body); margin-top: 7px; }
+.motion-wholesale .bss-message:empty { display: none; }
+.motion-wholesale .bss-b2b-rf-submit-button {
+  width: 100% !important; padding: 16px 0 0 !important; margin: 0 !important;
+  text-align: left;
+}
+.motion-wholesale .bss-b2b-rf-submit-button :is(input, button) {
+  display: block !important;
+  width: 100% !important;
+  min-height: 62px;
+  padding: 18px 22px !important;
+  color: #041923 !important;
+  background: linear-gradient(100deg, #42d2f1, #00b7eb) !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  font: 400 17px/1.4 var(--mw-heading) !important;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.motion-wholesale .bss-b2b-rf-submit-button :is(input, button):hover { filter: brightness(1.07); }
+.motion-wholesale .mw-submit-note { color: #9eb6c4; font-size: 13px; line-height: 1.6; margin: 16px 0 0; }
+.motion-wholesale .bss-b2b-registration-form-message:not(:empty) { color: #d3f1fc; }
+.motion-wholesale .bss-b2b-registration-form-after-clear { grid-column: 1 / -1; }
+.motion-wholesale .bss-hidden { display: none !important; }
+.mw-preview-note {
+  margin: 0;
+  padding: 12px 24px;
+  text-align: center;
+  color: #c7dce7;
+  font: 400 13px/1.6 var(--font-body, sans-serif);
+  background: linear-gradient(90deg, #0b1821, #153447, #0b1821);
+}
+.motion-wholesale [disabled] { cursor: not-allowed; }
+.motion-wholesale .mw-preview-status { color: #bdeaf8; font-size: 14px; margin: 14px 0 0; }
+@media (max-width: 1020px) {
+  #bss-b2b-registration-form.motion-wholesale { grid-template-columns: minmax(210px, .65fr) minmax(0, 1.35fr); gap: 32px; padding-inline: 28px; }
+  .motion-wholesale .bss-b2b-registration-form-title h1 { font-size: 40px; }
+  .motion-wholesale .bss-b2b-registration-form-content { padding: 26px; }
+}
+@media (max-width: 760px) {
+  #bss-b2b-registration-form.motion-wholesale { display: block; padding: 40px 20px 64px; }
+  .motion-wholesale .bss-b2b-registration-form-title { position: static; padding: 0; margin-bottom: 32px; }
+  .motion-wholesale .bss-b2b-registration-form-title h1 { font-size: clamp(38px, 8vw, 54px); margin-bottom: 20px; }
+  .motion-wholesale .mw-eyebrow { margin-bottom: 18px; }
+  .motion-wholesale .mw-intro { max-width: 520px; font-size: 16px; }
+  .motion-wholesale .mw-steps { display: none; }
+  .motion-wholesale .mw-signin { margin-top: 20px; }
+  .motion-wholesale .mw-help { display: none; }
+  .motion-wholesale .bss-b2b-registration-form-content { border-radius: 16px; }
+}
+@media (max-width: 520px) {
+  #bss-b2b-registration-form.motion-wholesale { padding-inline: 16px; }
+  .motion-wholesale .bss-b2b-registration-form-content { padding: 24px 18px; }
+  .motion-wholesale #bss-b2b-register-form { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; }
+  .motion-wholesale .mw-form-heading h2 { font-size: 20px; }
+  .motion-wholesale input[type="file"]::file-selector-button { margin-right: 9px; padding: 10px; }
+  .motion-wholesale .bss-b2b-rf-submit-button :is(input, button) { font-size: 15px !important; padding-inline: 12px !important; }
+}

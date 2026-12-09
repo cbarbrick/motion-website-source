@@ -1,0 +1,22 @@
+.section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 40px;
+  background: var(--blue);
+  color: var(--ink);
+  scroll-margin-top: 140px;
+}
+.section h2 { font-size: clamp(36px, 4vw, 60px); margin-top: 14px; }
+.content { width: 100%; max-width: 560px; justify-self: end; font-size: 14px; line-height: 1.7; }
+.content form { margin-top: 20px; }
+.content form > label:not(:global(.bf-check-row)) { display: block; font-weight: 700; margin-bottom: 8px; }
+.content input:not([type=checkbox]) { width: 100%; min-height: 48px; border: 1px solid #0e1419; background: #fff; color: #0e1419; padding: 12px; font-size: 16px; }
+.content :global(.bf-check-row) { color: inherit; font-size: 13px; margin: 16px 0; }
+.content :global(.bf-check-row) input { width: 18px; height: 18px; accent-color: #0e1419; }
+.content :global(.bf-legal) { color: inherit; font-size: 12px; }
+.content :global(.bf-button) { width: 100%; margin-top: 12px; }
+@media (max-width: 760px) {
+  .section { grid-template-columns: 1fr; gap: 24px; scroll-margin-top: 90px; }
+  .content { max-width: none; }
+}

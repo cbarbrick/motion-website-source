@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Win the Lamborghini Urus | MOTION × SteveWillDoIt Official Giveaway</title>
+<meta name="description" content="MOTION and SteveWillDoIt are giving away a Lamborghini Urus. Five steps to enter, 25 entries per $1 on pouch subscriptions. Once subscribed, capsules and merch earn the same rate, including one-time purchases. No purchase necessary. Official rules on page.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://motionpouches.com/win">
+<meta property="og:title" content="Win the Lamborghini Urus | MOTION × SteveWillDoIt">
+<meta property="og:description" content="Five steps to enter. 25 entries per $1 on pouch subscriptions. Once subscribed, capsules and merch earn the same rate, including one-time purchases. No purchase necessary.">
+<meta property="og:image" content="https://motionpouches.com/images/giveaway/urus-og.jpg">
+<meta name="theme-color" content="#06080e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+=====================================================================
+MOTION  /  URUS GIVEAWAY LANDING PAGE  (route: /win)
+=====================================================================
+DO NOT LAUNCH until every REPLACE_* in CONFIG (bottom of file) is filled
+FROM THE ADMINISTRATOR'S OFFICIAL RULES: rules URL, free-entry (AMOE) URL,
+end date, entry values, multiplier schedule, admin name. The page renders
+a red "not configured" banner while any REPLACE_* remains.
+
+STRUCTURE / LEGAL (administrator is the source of truth)
+- "No purchase necessary" + free entry link are load-bearing. A purchase-required
+  chance drawing is an illegal lottery; the AMOE with equal-odds entries is what
+  makes this legal. Same for multipliers: the rules must provide a free equivalent.
+- Contest eligibility (18+/age of majority, US residents, void where prohibited)
+  is about who can win a car; it is NOT product age-gating and lives only in the
+  rules rail at the bottom.
+- Meta/Google disclaimers included (not sponsored by Instagram or YouTube).
+
+ENTRY TRACKING (system of record = the administrator's platform)
+- Step 1 (subscription): verified server-side. Shopify orders/create webhook ->
+  push {email, order_id, pack_size, subscription:true} to the admin platform's
+  entry API (or our /api/giveaway/entries service if they have no API). Refund/
+  cancel webhooks claw back entries per the rules.
+- Step 2 (Steve's site signup): Steve's form posts the email to the same endpoint.
+- Steps 3-5 (Instagram follows): self-attested. Instagram's API cannot verify a
+  follow for third parties; every major giveaway platform treats follows as
+  click-then-confirm. The buttons open IG in a NEW TAB so this page stays put;
+  there is no "back to page" button inside Instagram, and that is fine.
+- "Check my entries": the email form POSTs to GET /api/giveaway/entries?email=...
+  DEV: respond only after sending a confirmation link to that email (or from the
+  admin platform's authed widget). Never return totals to any typed email raw.
+- localStorage keeps the visual checklist state per device; it is UX only, not
+  the record.
+
+ROUND TRIP
+- Step 1 button -> / (the buy page) with ?utm_campaign=giveaway. After checkout,
+  add a "Back to the giveaway" button on the Shopify order-status page (checkout
+  customization) linking to /win?step=1-done. This page reads ?step= and marks it.
+- Step 5 (Steve signup) -> Steve's site; his confirmation page links to /win?step=5-done.
+
+QR FOR THE VIDEO (generate once the URL is final)
+- Encode https://motionpouches.com/win (short and stable). Error correction H,
+  black on solid white tile with a quiet zone of 4+ modules, on screen at least
+  ~320px tall for 1080p, hold 8+ seconds. Test a phone scan off a TV and a laptop
+  screen before the video ships.
+=====================================================================
+-->
+
+<style>
+:root{
+  --canvas:#06080e;--surface:#0b0f17;--surface-2:#10161f;
+  --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.18);
+  --text:#fff;--muted:#aab4c0;--dim:#6f7a86;
+  --blue:#00BEFE;--blue-soft:rgba(0,190,254,.14);--glow:rgba(0,190,254,.42);
+  --display:"Saira Condensed","Arial Narrow",Impact,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;background:#06080e!important;-webkit-text-size-adjust:100%}
+body{margin:0;background:#06080e!important;color:#fff;font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.page{background:#06080e;color:#fff;min-height:100vh;min-height:100dvh}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:var(--display);text-transform:uppercase;margin:0;letter-spacing:.005em}
+p{margin:0}
+
+.wm{display:inline-flex;align-items:baseline;gap:.13em;font-family:var(--display);font-weight:800;font-size:26px;line-height:1;color:#fff;text-decoration:none;text-transform:uppercase}
+.wm svg{height:.7em;width:auto;vertical-align:baseline;fill:var(--blue);transform:translateY(.02em)}
+
+.cfgwarn{background:#3b0f14;color:#ffb4bb;font:600 13px/1.4 var(--body);text-align:center;padding:10px 16px;border-bottom:1px solid #7a2530}
+.cfgwarn[hidden]{display:none}
+.bar{background:var(--blue);color:#06080e;font-weight:700;font-size:13.5px;text-align:center;padding:9px 14px;letter-spacing:.02em;text-transform:uppercase}
+.hdr{background:var(--canvas);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.hdr .rules-link{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+/* hero */
+.hero{position:relative;background:var(--canvas);overflow:hidden;padding:40px 0 34px;text-align:center}
+.hero::before{content:"";position:absolute;left:50%;top:64%;width:860px;height:460px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,var(--glow) 0%,rgba(0,190,254,0) 65%);filter:blur(10px)}
+.hero .wrap{position:relative}
+.eyebrow{color:var(--blue);font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-weight:800;font-size:clamp(58px,11vw,120px);line-height:.88}
+.hero .sub{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:56ch;margin:16px auto 6px}
+.hero .np{color:#fff;font-weight:600;font-size:14px;margin-top:8px}
+.hero .np a{color:var(--blue)}
+.carph{position:relative;margin:26px auto 0;max-width:760px;aspect-ratio:16/8;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#10161f,#090d14)}
+.carph img{width:100%;height:100%;object-fit:cover}
+.carph.missing img{display:none}
+.carph.missing::after{content:"Urus photo goes here (your car, your shoot; confirm rights before using any stock image)";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--dim);font:600 13px/1.5 var(--body);border:1px dashed var(--line-strong);border-radius:18px}
+.dates{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px;font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.dates span{border:1px solid var(--line-strong);border-radius:999px;padding:9px 14px;color:var(--muted)}
+.dates span b{color:#fff}
+
+/* progress + steps */
+.tracker{position:sticky;top:0;z-index:30;background:rgba(6,8,14,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+.tracker .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.tracker .t{font:700 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tracker .t b{color:#fff}
+.tbar{flex:1;height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#007BAD,var(--blue));transition:width .25s ease}
+.tracker .done{font:700 13px/1 var(--body);color:var(--blue);white-space:nowrap}
+
+.steps{padding:36px 0 8px}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:start;padding:20px 20px 18px;border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);margin-bottom:12px}
+.step.done{border-color:rgba(0,190,254,.6);background:var(--blue-soft)}
+.step .n{font-family:var(--display);font-weight:800;font-size:40px;line-height:.9;color:var(--blue);min-width:44px}
+.step h2{font-size:clamp(22px,2.4vw,27px);font-weight:700;margin-bottom:5px}
+.step p{color:var(--muted);font-size:14.5px;max-width:56ch}
+.step .go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--blue);color:#06080e;border:0;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.step .go:hover{background:#3fd0ff}
+.step .side{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.step .mark{background:none;border:1px solid var(--line-strong);border-radius:8px;min-height:38px;padding:0 14px;color:var(--muted);font-size:13px;cursor:pointer}
+.step.done .mark{border-color:var(--blue);color:var(--blue)}
+.step .newtab{font-size:11.5px;color:var(--dim);text-align:center}
+.extra{margin:22px 0 4px;padding:22px 20px 20px;border:1px dashed rgba(0,190,254,.55);border-radius:16px;background:linear-gradient(180deg,rgba(0,190,254,.08),rgba(0,190,254,.02));display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.extra.lit{border-style:solid;box-shadow:0 0 34px rgba(0,190,254,.18)}
+/* Progressive reveal: only Step 1 (subscribe) shows until they subscribe & land on ?step=1-done. */
+.steps:not(.unlocked) .step[data-step]:not([data-step="1"]),
+.steps:not(.unlocked) .extra{display:none}
+.lock-hint{display:none;margin:14px 0 4px;padding:16px 18px;border:1px dashed rgba(0,190,254,.4);border-radius:14px;background:linear-gradient(180deg,rgba(0,190,254,.05),rgba(0,190,254,.01));color:var(--muted);font-size:14px;line-height:1.5}
+.lock-hint b{color:#fff}
+.steps:not(.unlocked) .lock-hint{display:block}
+.extra .mark{width:56px;height:56px;border-radius:12px;background:#0b0f17;border:1px solid var(--line-strong);display:grid;place-items:center;overflow:hidden}
+.extra .mark img{width:46px;height:46px;object-fit:contain}
+.extra .kicker{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.extra h2{font-size:clamp(22px,2.4vw,26px);font-weight:700;margin-bottom:6px}
+.extra p{color:var(--muted);font-size:14.5px;max-width:58ch}
+.extra .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.extra .go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--blue);color:#06080e;border:0;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.extra .reveal{background:none;border:1px solid var(--line-strong);border-radius:8px;min-height:44px;padding:0 16px;color:#fff;font-size:13.5px;cursor:pointer}
+.extra .gift{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;background:#0b0f17;border:1px solid rgba(0,190,254,.5)}
+.extra .gift.show{display:block}
+.extra .gift b{display:block;font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:#fff;margin-bottom:4px}
+.extra .gift .code{display:inline-block;margin-top:8px;padding:8px 12px;border:1px solid var(--blue);border-radius:6px;font:700 16px/1 var(--body);letter-spacing:.12em;color:#fff}
+.extra .fine{margin-top:10px;font-size:11.5px;color:var(--dim)}
+.entries-table{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.entries-table .row{display:flex;justify-content:space-between;padding:9px 14px;font-size:14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.entries-table .row:last-child{border-bottom:0}
+.entries-table .row b{color:var(--blue)}
+.entries-table .row small{display:block;color:var(--dim);font-size:12px}
+
+/* multipliers */
+.mult{padding:30px 0 8px}
+.mult h2{font-size:clamp(30px,4vw,40px);font-weight:800;margin-bottom:8px}
+.mult p{color:var(--muted);max-width:60ch}
+.mrail{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.mcell{padding:14px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mcell b{display:block;font-family:var(--display);font-weight:800;font-size:24px;color:var(--blue)}
+.mcell span{font-size:12.5px;color:var(--muted)}
+
+/* check entries */
+.check{padding:30px 0 40px}
+.checkbox{border:1px solid var(--line-strong);border-radius:16px;background:var(--surface);padding:24px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end}
+.checkbox h2{grid-column:1/-1;font-size:clamp(26px,3vw,32px);font-weight:800}
+.checkbox p{grid-column:1/-1;color:var(--muted);font-size:14px}
+.checkbox label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+.checkbox input{width:100%;min-height:48px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2);color:#fff;padding:0 14px;font:inherit}
+.checkbox .go{min-height:48px;padding:0 22px;border-radius:8px;background:var(--blue);color:#06080e;border:0;font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppercase;cursor:pointer}
+.checkbox .result{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.checkbox .result b{color:var(--blue);font-size:18px}
+
+/* rules rail */
+.rules{border-top:1px solid var(--line);padding:30px 0 46px;font-size:12.5px;color:var(--dim)}
+.rules p{max-width:100ch;margin-bottom:8px}
+.rules a{color:var(--muted)}
+.rules .np{color:#c7d0d9;font-weight:700;font-size:13px}
+
+@media (max-width:760px){
+  .step{grid-template-columns:auto 1fr;gap:12px 14px;padding:16px 14px}
+  .step .side{grid-column:1/-1;flex-direction:row}
+  .step .go{flex:1}
+  .mrail{grid-template-columns:repeat(2,1fr)}
+  .checkbox{grid-template-columns:1fr}
+  .tracker .done{display:none}
+  .extra{grid-template-columns:1fr;gap:12px}
+  .extra .mark{width:48px;height:48px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="slashes" viewBox="0 0 26 20">
+    <polygon points="0,20 4.6,20 9.96,0 5.36,0"/>
+    <polygon points="7.8,20 12.4,20 17.76,0 13.16,0"/>
+    <polygon points="15.6,20 20.2,20 25.56,0 20.96,0"/>
+  </symbol>
+</svg>
+
+<div class="cfgwarn" id="cfgWarn">NOT CONFIGURED: Official Rules / free-entry URLs, end date, and entry values must come from the sweepstakes administrator before this page goes live.</div>
+<div class="bar">MOTION &times; SteveWillDoIt &middot; Official Lamborghini Urus Giveaway</div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="wm" href="/" aria-label="MOTION home">MOTION<svg viewBox="0 0 26 20" aria-hidden="true"><use href="#slashes"/></svg></a>
+    <a class="rules-link" id="rulesTop" href="#" target="_blank" rel="noopener">Official Rules</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Official Giveaway</p>
+    <h1>Win the Urus.</h1>
+    <p class="sub">Steve and MOTION are giving away a custom 2019 Lamborghini Urus, a $240,000 Grand Prize. Subscribed? You&rsquo;re entered. Finish the quick steps below to lock your entries in. One winner takes the keys.</p>
+    <p class="np">No purchase necessary. <a id="amoeTop" href="#" target="_blank" rel="noopener">Free mail-in entry</a> &middot; <a id="rulesMid" href="#" target="_blank" rel="noopener">Official Rules</a></p>
+    <div class="carph missing" id="carph">
+      <img src="/images/giveaway/urus-hero.jpg" alt="The Lamborghini Urus giveaway car" onload="this.parentElement.classList.remove('missing')">
+    </div>
+    <div class="dates">
+      <span>Starts <b>Sept 11</b></span>
+      <span>Ends <b id="endDate">Pending</b></span>
+      <span>Drawing <b>on/about Nov 18</b></span>
+    </div>
+  </div>
+</section>
+
+<div class="tracker" aria-hidden="false">
+  <div class="wrap">
+    <span class="t">Your steps &middot; <b id="tCount">0 of 5</b></span>
+    <div class="tbar"><i id="tProg"></i></div>
+    <span class="done" id="tDone"></span>
+  </div>
+</div>
+
+<section class="steps">
+  <div class="wrap">
+
+    <div class="step" data-step="1">
+      <div class="n">1</div>
+      <div>
+        <h2>Shop eligible MOTION products</h2>
+        <p>Start a MOTION subscription. Once subscribed, shop <a href="/capsules">capsules</a> and <a href="/swag">merch</a> for more entries. Every whole $1 of eligible pouch subscription spend earns 25 entries once all five steps are complete. Products bought with or after a paid subscription, including one-time pouches, capsules and merch, contribute to estimated entries. Use the same email as your subscription at checkout. Entries are calculated after discounts, before tax and shipping.</p>
+        <div class="entries-table" id="packEntries"></div>
+      </div>
+      <div class="side">
+        <a class="go" href="/shop?utm_source=giveaway&utm_medium=steps&utm_campaign=urus">Shop MOTION</a>
+        <button type="button" class="mark" data-mark="1">Mark done</button>
+      </div>
+    </div>
+
+    <div class="lock-hint"><b>Start your subscription first.</b> After you check out, tap &ldquo;Lock in my entries&rdquo; on the confirmation page. Your remaining steps unlock right here. Already subscribed? Tap <b>Mark done</b> above.</div>
+
+    <div class="step" data-step="2">
+      <div class="n">2</div>
+      <div>
+        <h2>Sign up at stevewilldoit.com</h2>
+        <p>Sign up for &ldquo;exclusive deals and access&rdquo; (email and phone number) using the same email as your checkout. That&rsquo;s Step 2 under the Official Rules. Then flip back and tap Done.</p>
+      </div>
+      <div class="side">
+        <a class="go" id="steveGo" href="#" target="_blank" rel="noopener">Sign up</a>
+        <button type="button" class="mark" data-mark="2">Mark done</button>
+        <span class="newtab">Opens in a new tab</span>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <div class="n">3</div>
+      <div>
+        <h2>Follow @motionpouches</h2>
+        <p>Instagram opens in a new tab and can't send you back. This page stays right here. Follow, flip back, tap Done.</p>
+      </div>
+      <div class="side">
+        <a class="go" id="igMotion" href="#" target="_blank" rel="noopener">Follow</a>
+        <button type="button" class="mark" data-mark="3">Done</button>
+        <span class="newtab">Opens in a new tab</span>
+      </div>
+    </div>
+
+    <div class="step" data-step="4">
+      <div class="n">4</div>
+      <div>
+        <h2>Follow @Davidleesaylor</h2>
+        <p>Same move. Follow, flip back, tap Done.</p>
+      </div>
+      <div class="side">
+        <a class="go" id="igDavid" href="#" target="_blank" rel="noopener">Follow</a>
+        <button type="button" class="mark" data-mark="4">Done</button>
+        <span class="newtab">Opens in a new tab</span>
+      </div>
+    </div>
+
+    <div class="step" data-step="5">
+      <div class="n">5</div>
+      <div>
+        <h2>Follow @Stevewilldoit</h2>
+        <p>Last one. Follow, flip back, tap Done, and you&rsquo;re in.</p>
+      </div>
+      <div class="side">
+        <a class="go" id="igSteve" href="#" target="_blank" rel="noopener">Follow</a>
+        <button type="button" class="mark" data-mark="5">Done</button>
+        <span class="newtab">Opens in a new tab</span>
+      </div>
+    </div>
+
+    <div class="extra" id="extra">
+      <div class="mark"><img src="/images/giveaway/bkfc-blue.png" alt="BKFC" onerror="this.parentElement.textContent='BKFC'"></div>
+      <div>
+        <div class="kicker">You&rsquo;re in? One more thing</div>
+        <h2>Follow BKFC for a surprise</h2>
+        <p>MOTION is in the ring with Bare Knuckle Fighting Championship. Follow <b style="color:#fff">@<span id="bkfcHandle"></span></b>, flip back, and tap reveal.</p>
+        <div class="row">
+          <a class="go" id="igBkfc" href="#" target="_blank" rel="noopener">Follow BKFC</a>
+          <button type="button" class="reveal" id="revealBtn">I followed. Reveal the surprise</button>
+        </div>
+        <div class="gift" id="gift"></div>
+        <p class="fine">Optional and separate from the Urus Giveaway. Following BKFC does not add entries or change your odds. See the Official Rules for the five entry steps.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="mult">
+  <div class="wrap">
+    <h2>25 entries per $1</h2>
+    <p>Pouch subscriptions earn 25 entries per whole $1 of spend, after discounts and before tax and shipping. Complete all required entry steps. No purchase necessary; see the Official Rules for free mail-in entry values and instructions.</p>
+    <div class="mrail" id="mrail"></div>
+  </div>
+</section>
+
+<section class="check">
+  <div class="wrap">
+    <div class="checkbox">
+      <h2>Check my entries</h2>
+      <p>Enter the email you used and we'll send a secure link to your live entry total. Entries are recorded after payment for eligible purchases.</p>
+      <div>
+        <label for="entryEmail">Email</label>
+        <input id="entryEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
+      </div>
+      <button type="button" class="go" id="entryGo">Send my total</button>
+      <p class="result" id="entryResult"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rules">
+  <div class="wrap">
+    <p class="np">NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase does not improve your chances of winning versus a free entry. <a id="amoeBottom" href="#" target="_blank" rel="noopener">Enter free here</a>.</p>
+    <p id="ruleLine">Open to legal residents of the 50 United States and D.C., 18+ or age of majority. Void where prohibited. Begins September 11, 2026 at 12:00:01 AM EST and ends <span id="endDate2">Pending</span>. Grand Prize: a custom 2019 Lamborghini Urus (approx. 37,000 miles, ARV $240,000). Winner drawn on or about November 18, 2026. Odds depend on the number of eligible entries. Free entry by mail: hand-print your full name, mailing address, phone, date of birth, and email on a 3&times;5 card and mail it in a #10 envelope to I got MOTION Sweepstakes, PO Box 247, Macedon, NY 14502-0964 (postmark by Nov 12, received by Nov 17; one card per envelope). Sponsor: I got MOTION LLC, 117 Parkview Circle, Piney Flats, TN 37686. Administered by <span id="adminName">Pending</span>. See the <a id="rulesBottom" href="#" target="_blank" rel="noopener">Official Rules</a> for complete entry methods, entry values, Bonus Entry Periods, prize conditions, and winner selection.</p>
+    <p>Purchasing items to earn entries with the intent to return them after the Sweepstakes ends is fraud and results in disqualification.</p>
+    <p>This promotion is in no way sponsored, endorsed, administered by, or associated with Instagram or Meta Platforms, Inc., or YouTube or Google LLC. You release both from all liability related to this promotion.</p>
+    <p>&copy; 2026 I got MOTION LLC. MOTION Performance Pouches. Zero Nicotine. Zero Tobacco.</p>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============ CONFIG — every REPLACE_* comes from the sweepstakes administrator ============ */
+  var CFG = {
+    rulesUrl:  '/win/rules',                                   // deploy motion-giveaway-rules.html here
+    amoeUrl:   '/win/rules#mail',                              // free mail-in entry, in the Official Rules
+    endDate:   'November 12, 2026, 11:59:59 PM EST',
+    adminName: 'American Sweepstakes & Promotion Co., Inc.',
+    steveUrl:  'https://www.stevewilldoit.com',
+    igMotion:  'motionpouches',
+    igDavid:   'Davidleesaylor',
+    igSteve:   'Stevewilldoit',
+    igBkfc:    'bareknucklefc',            // BKFC official IG handle (optional gift step, not an entry step)
+    // Optional partner step. Not in the rules, earns nothing. Fill the surprise before it means anything:
+    // headline + body are what unlocks; code/url are optional (a discount code, early-access link, etc.).
+    surprise: {
+      headline: 'REPLACE_SURPRISE_HEADLINE',  // e.g. 'Fight-night sticker pack, on us'
+      body:     'REPLACE_SURPRISE_BODY',      // e.g. 'Added free to your next MOTION box. No code needed.'
+      code:     '',                           // e.g. 'BKFC' -> shown as a copyable code chip
+      url:      '', urlLabel: ''              // e.g. early-access link + button label
+    },
+    // Current pouch subscription offer: 25 entries per whole $1 spent (pre-tax,
+    // excluding shipping, less discounts) once all five steps are complete.
+    entriesPerDollar: 25,
+    // Examples below show pouch subscription pricing. Capsules and merch earn the same rate, including one-time purchases, once the customer has subscribed.
+    examples: [
+      { label: '3-can monthly subscription', spend: 29.97 },
+      { label: '5-can monthly subscription', spend: 44.95 }
+    ],
+    entriesApi: '/api/giveaway/entries'      // DEV: must email a secure link; never return totals to a raw typed email
+  };
+  var $ = function (q) { return document.querySelector(q); };
+  var $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var isSet = function (v) { return v && !/^REPLACE/.test(v); };
+
+  /* config warning + link wiring */
+  var missing = ['rulesUrl','amoeUrl','endDate','adminName','steveUrl','igDavid','igMotion','igSteve']
+    .some(function (k) { return !isSet(CFG[k]); });
+  $('#cfgWarn').hidden = !missing;
+  ['rulesTop','rulesMid','rulesBottom'].forEach(function (id) { if (isSet(CFG.rulesUrl)) $('#' + id).href = CFG.rulesUrl; });
+  ['amoeTop','amoeBottom'].forEach(function (id) { if (isSet(CFG.amoeUrl)) $('#' + id).href = CFG.amoeUrl; });
+  if (isSet(CFG.endDate)) { $('#endDate').textContent = 'Nov 12'; $('#endDate2').textContent = CFG.endDate; }
+  if (isSet(CFG.adminName)) $('#adminName').textContent = CFG.adminName;
+  if (isSet(CFG.steveUrl)) $('#steveGo').href = CFG.steveUrl;
+  if (isSet(CFG.igDavid)) $('#igDavid').href = 'https://instagram.com/' + CFG.igDavid;
+  if (isSet(CFG.igMotion)) $('#igMotion').href = 'https://instagram.com/' + CFG.igMotion;
+  if (isSet(CFG.igSteve)) $('#igSteve').href = 'https://instagram.com/' + CFG.igSteve;
+
+  /* entries table: current pouch subscription rate per whole eligible dollar */
+  var pe = $('#packEntries');
+  pe.innerHTML =
+    '<div class="row"><span><b style="color:#fff">' + CFG.entriesPerDollar + ' entries per $1 spent</b><small>pre-tax, after discounts \u00b7 all five steps required</small></span><b>pouch subscription rate</b></div>' +
+    CFG.examples.map(function (x) {
+      return '<div class="row"><span>' + x.label + '<small>$' + x.spend.toFixed(2) + '</small></span><b>\u2248 ' + (Math.floor(x.spend) * CFG.entriesPerDollar) + ' entries</b></div>';
+    }).join('') +
+    '<div class="row"><span>Free mail-in entry<small>No purchase necessary \u00b7 one card per envelope</small></span><b><a href="' + CFG.amoeUrl + '" style="color:inherit">See Official Rules</a></b></div>';
+
+  /* Current entry options; no promotional expiry or countdown. */
+  $('#mrail').innerHTML =
+    '<div class="mcell"><b>' + CFG.entriesPerDollar + ' / $1</b><span>Eligible pouch subscription spend</span></div>' +
+    '<div class="mcell"><b>Nov 12</b><span>Giveaway entry deadline</span></div>' +
+    '<div class="mcell"><b>No purchase necessary</b><span>Free mail-in entry available</span></div>' +
+    '<div class="mcell"><b><a href="' + CFG.amoeUrl + '">Official Rules</a></b><span>Mail-in entry details</span></div>';
+
+  /* checklist state: localStorage is UX only; the administrator's platform is the record */
+  var KEY = 'motion_urus_steps';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var qs = new URLSearchParams(location.search);
+  var back = qs.get('step');                 // e.g. /win?step=1-done from the order-status button
+  if (back && /^[1-5]-done$/.test(back)) { state[back[0]] = true; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function paint() {
+    var n = 0;
+    $$('.step').forEach(function (el) {
+      var k = el.dataset.step, done = !!state[k];
+      el.classList.toggle('done', done);
+      el.querySelector('.mark').textContent = done ? '\u2713 Done' : (k === '1' || k === '2' ? 'Mark done' : 'Done');
+      if (done) n++;
+    });
+    $('#tCount').textContent = n + ' of 5';
+    $('#tProg').style.width = (n / 5 * 100) + '%';
+    $('#tDone').textContent = n === 5 ? "You're in. One more thing below" : '';
+    $('#extra').classList.toggle('lit', n === 5);
+    // Progressive reveal: Steps 2-5 + the BKFC step stay hidden until Step 1 (subscribe) is done.
+    var stepsEl = document.querySelector('.steps');
+    if (stepsEl) stepsEl.classList.toggle('unlocked', !!state['1']);
+  }
+  document.addEventListener('click', function (e) {
+    var m = e.target.closest('[data-mark]');
+    if (!m) return;
+    var k = m.dataset.mark;
+    state[k] = !state[k];
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) {}
+    paint();
+  });
+  paint();
+
+  /* ---- optional BKFC step (gift, not entries) ---- */
+  $('#bkfcHandle').textContent = CFG.igBkfc;
+  if (isSet(CFG.igBkfc)) $('#igBkfc').href = 'https://instagram.com/' + CFG.igBkfc;
+  var surpriseReady = isSet(CFG.surprise.headline) && isSet(CFG.surprise.body);
+  var gift = $('#gift');
+  function showGift() {
+    if (!surpriseReady) { gift.innerHTML = '<b>Surprise coming soon</b>Check back after Steve’s video drops.'; gift.classList.add('show'); return; }
+    var h = '<b>' + CFG.surprise.headline + '</b>' + CFG.surprise.body;
+    if (CFG.surprise.code) h += '<br><span class="code">' + CFG.surprise.code + '</span>';
+    if (CFG.surprise.url) h += '<br><a class="go" style="margin-top:12px" href="' + CFG.surprise.url + '" target="_blank" rel="noopener">' + (CFG.surprise.urlLabel || 'Open') + '</a>';
+    gift.innerHTML = h; gift.classList.add('show');
+  }
+  $('#revealBtn').addEventListener('click', function () {
+    state.bkfc = true; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    showGift();
+  });
+  if (state.bkfc) showGift();
+
+  /* check-my-entries: request a secure emailed link; never display a total for a raw typed email */
+  $('#entryGo').addEventListener('click', function () {
+    var email = $('#entryEmail').value.trim();
+    var out = $('#entryResult');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { out.textContent = 'Enter the email you used at checkout.'; return; }
+    out.textContent = 'Sending\u2026';
+    fetch(CFG.entriesApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); out.textContent = 'Check your inbox. We sent a secure link to your live entry total.'; })
+      .catch(function () { out.textContent = 'Your eligible purchase entries are being recorded. Check back shortly.'; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* Broad, compact Impact lettering with a solid white face and blue-edged depth. */
+.headline.headline {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 9px;
+  width: max-content;
+  margin: 0 auto;
+  font-family: Impact, BlackFridayDisplay, sans-serif;
+  font-size: clamp(96px, 10.7vw, 154px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: .85;
+  letter-spacing: -.025em;
+  text-align: center;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  transform: scaleX(1.34);
+}
+
+.word {
+  position: relative;
+  isolation: isolate;
+}
+
+.word::before {
+  content: attr(data-word);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: #0b1620;
+  -webkit-text-stroke: 2px var(--blue);
+  paint-order: stroke fill;
+  transform: translate(3px, 6px);
+}
+
+.face {
+  display: block;
+  color: #fff;
+  -webkit-text-stroke: 1.5px var(--blue);
+  paint-order: stroke fill;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .headline.headline {
+    font-size: clamp(64px, 20vw, 104px);
+    transform: scaleX(1.3);
+  }
+
+  .word::before {
+    -webkit-text-stroke-width: 1.5px;
+    transform: translate(2px, 4px);
+  }
+
+  .face {
+    -webkit-text-stroke-width: 1.2px;
+  }
+}

@@ -1,0 +1,147 @@
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #fff;
+  background: linear-gradient(180deg, var(--me-canvas, #080e13), #080e13 clamp(100px, 12vw, 180px));
+  scroll-margin-top: 80px;
+}
+.composition {
+  position: relative;
+  isolation: isolate;
+  max-width: 1800px;
+  min-height: 700px;
+  margin: auto;
+  background:
+    radial-gradient(ellipse at 8% 18%, #0752a0a6, transparent 58%),
+    linear-gradient(115deg, #061b31, #071525 56%, #092d45);
+}
+.composition::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: clamp(100px, 12vw, 180px);
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--me-canvas, #080e13) 0%, #080e13e6 18%, #080e1380 52%, #080e1300 100%);
+}
+.composition::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 100px;
+  pointer-events: none;
+  background: linear-gradient(transparent, #080e13);
+}
+.content {
+  position: relative;
+  z-index: 2;
+  width: 51%;
+  max-width: 800px;
+  min-width: 0;
+  padding: clamp(44px, 4.5vw, 76px) 0 50px max(var(--me-edge), calc((100vw - 1440px) / 2));
+}
+.spotlight .heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  font: 400 clamp(30px, 3.65vw, 56px)/1.02 var(--font-campaign-heading), sans-serif;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  text-align: left;
+}
+.heading .entryRate {
+  width: max-content;
+  padding-right: .08em;
+  margin-left: -.045em;
+  font-size: clamp(145px, 15.5vw, 240px);
+  line-height: .85;
+  letter-spacing: -.095em;
+  color: #37d3ff;
+  background: linear-gradient(155deg, #a3efff 5%, #00c3ff 57%, #0785ff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 40px #008bff30);
+}
+.spotlight .offerLine { display: flex; flex-direction: column; gap: 4px; margin: 24px 0 20px; color: #fff; font: 450 12px/1.6 var(--font-body), sans-serif; }
+.offerLine strong { font-size: 17px; font-weight: 750; color: #fff; }
+.spotlight .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 74px;
+  width: min(100%, 420px);
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 16px;
+  color: #07131b;
+  background: linear-gradient(120deg, #36d0ff, #00b7ee);
+  box-shadow: 0 12px 38px #0006;
+  font: 400 clamp(20px, 2.3vw, 28px)/1.1 var(--font-campaign-heading), sans-serif;
+  letter-spacing: -.025em;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+.spotlight .checklist { display: flex; justify-content: center; align-items: center; min-height: 44px; width: min(100%, 420px); margin-top: 3px; color: #fff; font: 550 11px/1.5 var(--font-body), sans-serif; text-underline-offset: 4px; }
+.prize { position: absolute; z-index: 0; inset: 0 0 0 43%; margin: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 22%); }
+.film { position: absolute; inset: 0; background: #0e2b45 url('/campaign/urus-giveaway-poster.jpg') center 52% / cover no-repeat; }
+.film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #081b3066, transparent 45%), linear-gradient(0deg, #080e13 0%, #051627d9 9%, #061b3138 38%, #06549628 74%, #061b3144);
+}
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; filter: saturate(.85) contrast(1.04); }
+.film video.failed { opacity: 0; }
+.finePrint { position: relative; z-index: 2; max-width: 960px; padding: 12px var(--me-edge) 30px; margin: auto; text-align: center; }
+.spotlight .finePrint p { margin: 0; color: #fff; font: 400 11px/1.85 var(--font-body), sans-serif; }
+.finePrint a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.details { max-width: 720px; margin: 8px auto 0; }
+.details summary { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; color: #fff; font: 650 11px/1.5 var(--font-body), sans-serif; cursor: pointer; list-style: none; }
+.details summary::-webkit-details-marker { display: none; }
+.details summary > span { font-size: 19px; font-weight: 400; color: #40ccff; transition: transform .2s; }
+.details[open] summary > span { transform: rotate(45deg); }
+.details > div { padding: 16px 18px; border-radius: 12px; background: #0c263660; }
+.spotlight .details > div p + p { margin-top: 12px; }
+.spotlight :focus-visible { outline: 2px solid #9aeaff; outline-offset: 5px; }
+@media (hover: hover) {
+  .spotlight .button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+}
+@media (min-width: 1800px) { .content { padding-left: 100px; } }
+@media (max-width: 900px) and (min-width: 701px) {
+  .composition { min-height: 640px; }
+  .content { width: 54%; padding-right: 16px; }
+  .prize { left: 45%; }
+  .spotlight .heading { font-size: 29px; }
+  .heading .entryRate { font-size: 142px; }
+}
+@media (max-width: 700px) {
+  .composition { display: flex; flex-direction: column; min-height: 0; background: radial-gradient(ellipse at 10% 40%, #07498595, transparent 65%), #06182b; }
+  .content { width: 100%; max-width: none; padding: 40px 24px 6px; }
+  .spotlight .heading { font-size: clamp(28px, 7.2vw, 46px); gap: 10px; }
+  .heading .entryRate { font-size: clamp(144px, 35vw, 195px); }
+  .spotlight .offerLine { margin: 22px 0 18px; }
+  .spotlight .button, .spotlight .checklist { width: min(90%, 300px); margin-inline: auto; }
+  .spotlight .button { min-height: 72px; padding: 12px 14px; font-size: clamp(20px, 5.2vw, 22px); }
+  .prize { position: relative; inset: auto; order: 2; width: 100%; height: clamp(370px, 93vw, 540px); margin-top: -10px; mask-image: linear-gradient(180deg, transparent 0%, #000 36%); }
+  .film { background-position: center 47%; }
+  .film video { object-position: center 47%; }
+  /* Fade the footage into the shared blue background instead of painting a
+     different solid color at the join. This also covers the poster fallback. */
+  .film::after { background: linear-gradient(0deg, #080e13 1%, #080e13b3 13%, transparent 53%); }
+  .finePrint { padding: 14px 24px 25px; }
+  .spotlight .finePrint p { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .content { padding-inline: 20px; }
+  .spotlight .heading { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight *, .spotlight *::before, .spotlight *::after { transition: none; }
+  .spotlight .button:hover { transform: none; }
+}

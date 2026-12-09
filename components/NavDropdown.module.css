@@ -1,0 +1,10 @@
+.root { position: relative; }
+.trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; border: 0; padding: 0; background: transparent; color: #fff; font: 750 12px/1.4 var(--font-body), Arial, sans-serif; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.trigger[data-active], .trigger[aria-expanded="true"] { color: #6fdbff; }
+.panel { position: absolute; z-index: 5; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 280px; padding: 12px; border: 0; border-radius: 10px; background: linear-gradient(145deg, #102432, #0a141e 70%); box-shadow: 0 20px 50px #0009; }
+.panel a { display: block !important; padding: 12px !important; border-radius: 5px; min-height: 48px !important; white-space: normal !important; text-transform: none !important; }
+.panel a::after { display: none; }
+.panel a > span { display: block; font: 750 13px/1.4 var(--font-body), Arial, sans-serif; }
+.panel small { display: block; margin-top: 3px; color: #fff; font: 450 11px/1.5 var(--font-body), Arial, sans-serif; letter-spacing: 0; }
+.panel a[aria-current="page"] { background: #6acfff13; color: #7fddff; }
+@media (hover: hover) { .panel a:hover { background: #6acfff13; } .trigger:hover { color: #7fddff; } }

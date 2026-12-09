@@ -1,0 +1,102 @@
+.page { --athlete-cyan: #00befe; background: #080a0c; color: #f4f4f0; overflow: clip; }
+.page * { box-sizing: border-box; }
+.page a { text-decoration: none; }
+.page a:focus-visible, .page button:focus-visible { outline: 3px solid var(--athlete-cyan); outline-offset: 6px; }
+.hero { width: 100%; }
+.heroFilm { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #111; overflow: hidden; }
+.heroFilm video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.heroFilm::before { content: ''; position: absolute; inset: 0 0 52%; background: linear-gradient(#080a0c 0%, #080a0ce6 18%, #080a0c70 52%, transparent 100%); pointer-events: none; }
+.heroFilm::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent 5%, #080a0c45 48%, #080a0c 100%); pointer-events: none; }
+.heroFilmToggle { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; cursor: pointer; }
+.heroFilm .heroFilmToggle:focus-visible { outline: 2px solid #67d9ff; outline-offset: -6px; }
+.heroFilmError { position: absolute; z-index: 1; bottom: 25px; left: 24px; max-width: calc(100% - 100px); margin: 0; padding: 10px 12px; background: #080a0cdd; font-size: 12px; }
+.heroFilmError a { color: #fff; text-decoration: underline; }
+.heroIdentity { max-width: 1400px; margin: 0 auto; padding: 38px 48px 42px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.eyebrow { font: 800 11px/1.5 var(--font-body), sans-serif; letter-spacing: .17em; margin: 0 0 22px; }
+.eyebrow > span { color: var(--athlete-cyan); margin-right: 8px; }
+.heroIdentity .eyebrow { margin-bottom: 12px; font-size: 10px; color: #aab4bd; }
+.hero h1, .sectionHeading h1, .sectionHeading h2, .closing h2 { font-family: var(--font-campaign-heading), sans-serif; font-weight: 400; letter-spacing: -.055em; line-height: 1; margin: 0; }
+.hero h1 { font-size: clamp(28px, 3.7vw, 54px); }
+.hero h1 > span, .sectionHeading h2 > span, .closing h2 > span { color: var(--athlete-cyan); }
+.heroActions { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; gap: 12px; }
+.heroActions > p { color: #9ba7b1; font-size: 9px; font-weight: 700; letter-spacing: .17em; margin: 0; }
+.primary { display: inline-flex; justify-content: space-between; align-items: center; gap: 36px; background: var(--athlete-cyan); color: #03151a; min-height: 56px; padding: 17px 23px; font-size: 13px; font-weight: 900; letter-spacing: .055em; transition: background .2s, transform .2s; }
+.primary:hover { background: #67d7ff; transform: translateY(-2px); }
+.primary > span { font-size: 22px; line-height: 1; }
+.factStrip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #273138; border-bottom: 1px solid #273138; background: #0e1317; padding: 26px max(24px, calc((100vw - 1280px) / 2)); gap: 24px; }
+.factStrip p { margin: 0; display: flex; flex-direction: column; gap: 7px; padding-left: 22px; border-left: 1px solid #2b333a; }
+.factStrip p:first-child { border: 0; padding-left: 0; }
+.factStrip strong { color: var(--athlete-cyan); font: 400 clamp(23px, 2.4vw, 35px)/1 var(--font-campaign-heading), sans-serif; letter-spacing: -.04em; }
+.factStrip span { font-size: 9px; line-height: 1.5; letter-spacing: .09em; font-weight: 800; color: #b9c2c9; }
+.shop, .filmSection { max-width: 1400px; margin: 0 auto; padding: 88px 48px; scroll-margin-top: 112px; }
+.shop { position: relative; padding-top: 24px; background: transparent; }
+.sectionHeading { container-type: inline-size; display: flex; justify-content: center; align-items: center; gap: 24px; margin-bottom: 42px; text-align: center; }
+.sectionHeading .eyebrow { color: #9ba7b1; margin-bottom: 16px; }
+.sectionHeading h1 { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 4cqw, 46px); width: 100%; padding: clamp(12px, 2cqw, 26px) 0; font-size: min(56px, 6.5cqw); line-height: 1.15; white-space: nowrap; }
+.sectionHeading h1 > span { position: relative; z-index: 1; }
+.sectionHeading .collaborationMark { position: absolute; z-index: 0; top: 43%; left: 50%; width: min(360px, 50cqw); height: auto; transform: translate(-50%, -50%) rotate(-5deg); color: #fff; opacity: .27; pointer-events: none; user-select: none; }
+.sectionHeading .motionName { display: block; width: min(660px, 85cqw); background: var(--athlete-cyan); mask-repeat: no-repeat; }
+.sectionHeading h2 { font-size: clamp(40px, 5vw, 72px); }
+.sectionHeading > p { max-width: 35ch; color: #aab4bd; font-size: 15px; line-height: 1.7; margin: 0; }
+.sectionHeading.heroHeading { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto clamp(-112px, -9vw, -72px); padding: 40px 48px 28px; pointer-events: none; }
+.shopGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: start; }
+.productStage { position: relative; min-width: 0; padding: 28px 0 40px; align-self: start; display: flex; flex-direction: column; align-items: center; }
+.productVisual { position: relative; isolation: isolate; display: grid; width: 110%; max-width: 640px; }
+.productLayer { position: relative; grid-area: 1 / 1; min-width: 0; opacity: 0; pointer-events: none; }
+.productLayer[data-active="true"] { opacity: 1; }
+.productLayer::before { content: ''; position: absolute; inset: -8% -4%; z-index: -1; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--can-light) 21%, transparent), transparent 66%); }
+.productCan { display: block; position: relative; width: 100%; height: auto; filter: drop-shadow(0 32px 24px #0009); }
+.purchasePanel { min-width: 0; }
+.filmSection { border-top: 1px solid #273138; }
+.filmFrame { position: relative; aspect-ratio: 16 / 9; background: #11181c; }
+.filmFrame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.filmPoster { appearance: none; border: 0; padding: 0; background: none; color: white; cursor: pointer; text-align: left; width: 100%; height: 100%; position: relative; display: flex; justify-content: center; align-items: center; }
+.filmPoster > img { object-fit: cover; }
+.filmShade { position: absolute; inset: 0; background: linear-gradient(0deg, #000d, transparent 65%), #0002; }
+.playIcon { position: relative; display: grid; place-items: center; width: 82px; height: 82px; background: var(--athlete-cyan); color: #03151a; border-radius: 50%; font-size: 25px; padding-left: 5px; box-shadow: 0 0 0 12px #00befe1c; transition: transform .2s; }
+.filmPoster:hover .playIcon { transform: scale(1.07); }
+.filmCaption { position: absolute; left: 30px; bottom: 26px; display: flex; flex-direction: column; gap: 9px; }
+.filmCaption > span { font-size: 10px; letter-spacing: .14em; font-weight: 800; }
+.filmCaption strong { font: 400 clamp(18px, 2.6vw, 36px)/1.15 var(--font-campaign-heading), sans-serif; letter-spacing: -.04em; }
+.videoCredit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: #8c99a2; font-size: 11px; line-height: 1.5; margin: 15px 0 0; }
+.videoCredit a { color: #ccd5dc; text-decoration: underline; text-underline-offset: 3px; }
+.fighterNote { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.fighterNote > p { max-width: 65ch; font-size: 15px; line-height: 1.75; color: #aab4bd; margin: 0; }
+.fighterNote > a { font-size: 11px; font-weight: 900; letter-spacing: .09em; color: white; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; gap: 20px; }
+.closing { text-align: center; background: #10171c; border-top: 1px solid #273138; padding: 76px 24px 84px; }
+.closing .eyebrow { color: #98aab6; }
+.closing h2 { font-size: clamp(38px, 5vw, 72px); margin-bottom: 32px; }
+.closing .primary { min-width: 236px; }
+.ingredientsLink { display: block; width: fit-content; margin: 18px auto 0; padding: 10px; font-size: 12px; color: #b0bdc6; text-decoration: underline !important; text-underline-offset: 4px; }
+.unavailable { padding: 36px; border: 1px solid #33414a; }
+.unavailable h3 { margin-top: 0; }
+.unavailable p { color: #b0bdc6; line-height: 1.6; }
+
+@media (max-width: 1100px) { .heroIdentity { padding: 30px 28px; } .shop, .filmSection { padding: 64px 28px; } .shop { padding-top: 24px; } .sectionHeading.heroHeading { padding-inline: 28px; } .shopGrid { gap: 28px; } }
+@media (max-width: 900px) { .shopGrid { grid-template-columns: 1fr; gap: 24px; } .productStage { padding: 8px 0 20px; } .productVisual { width: 100%; max-width: 460px; } .purchasePanel { max-width: 620px; width: 100%; margin: auto; } }
+@media (max-width: 760px) {
+  .heroFilm { max-height: none; }
+  .heroFilm video { object-position: center; }
+  .heroIdentity { padding: 28px 22px 30px; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .hero h1 { font-size: clamp(31px, 6.7vw, 48px); }
+  .heroActions { align-items: flex-start; }
+  .primary { min-height: 52px; padding: 15px 18px; gap: 24px; font-size: 11px; }
+  .factStrip { grid-template-columns: 1fr 1fr; padding: 24px; gap: 25px 18px; }
+  .factStrip p:nth-child(3) { border: 0; padding: 0; }
+  .factStrip span { font-size: 8px; }
+  .shop, .filmSection { padding: 48px 20px; scroll-margin-top: 100px; }
+  .shop { padding-top: 16px; }
+  .sectionHeading { flex-direction: column; gap: 22px; margin-bottom: 25px; }
+  .sectionHeading.heroHeading { margin-bottom: -52px; padding: 28px 20px 16px; }
+  .sectionHeading > p { font-size: 14px; }
+  .sectionHeading h2 { font-size: 48px; }
+  .fighterNote { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .fighterNote > p { font-size: 14px; }
+  .playIcon { width: 58px; height: 58px; font-size: 18px; box-shadow: 0 0 0 7px #00befe1c; }
+  .filmCaption { left: 14px; bottom: 12px; gap: 5px; }
+  .filmCaption > span { font-size: 8px; }
+  .filmCaption > span:last-child { display: none; }
+  .filmCaption strong { font-size: 15px; }
+  .closing { padding: 55px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .page *, .page *::before, .page *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

@@ -1,0 +1,6 @@
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(40px, 7vw, 100px); padding: clamp(60px, 7vw, 110px) var(--page-edge); background: radial-gradient(ellipse at 12% 30%, #0077a327, transparent 70%); }
+.hero > div { min-width: 0; }
+.hero .description { margin: 28px 0; max-width: 520px; color: #fff; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-block: 50px; } }
+@media (max-width: 480px) { .links > * { width: 100%; } }

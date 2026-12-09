@@ -1,0 +1,51 @@
+{
+  "name": "motion-urus",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --import ./tests/register.mjs --test tests/*.test.mjs",
+    "setup:check": "node scripts/check-setup.mjs",
+    "test:support": "node --import ./tests/register.mjs --test tests/support-*.test.mjs tests/viralsweep.test.mjs",
+    "test:campaign": "node --test tests/campaign.test.mjs",
+    "test:entries": "node --test tests/giveaway-entries.test.mjs",
+    "test:launch": "node --test tests/launch-security.test.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "@paper-design/shaders": "0.0.81",
+    "@shopify/hydrogen-react": "^2026.4.3",
+    "@vercel/analytics": "^2.0.1",
+    "graphql": "^17.0.1",
+    "jose": "^6.2.13",
+    "leaflet": "^1.9.4",
+    "next": "16.4.6",
+    "qrcode": "^1.5.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.10",
+    "@tailwindcss/postcss": "^4",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.186.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "vite": "8.1.6"
+  }
+}

@@ -1,0 +1,101 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  perspective: 1100px;
+}
+.track {
+  --size: clamp(200px, 24vw, 345px);
+  /* One shared cycle keeps the stagger fixed instead of drifting into gaps. */
+  --duration: 16s;
+  --delay: -2s;
+  --drift: 24px;
+  --start: -32deg;
+  --middle: 36deg;
+  --end: 114deg;
+  --still-top: 8%;
+  position: absolute;
+  top: 0;
+  left: 3.5%;
+  width: var(--size);
+  height: 100%;
+  animation: fall var(--duration) var(--delay) linear infinite;
+  will-change: transform;
+}
+.track:nth-child(2) {
+  --size: clamp(190px, 23vw, 330px);
+  --delay: -6s;
+  --drift: -32px;
+  --start: 24deg;
+  --middle: -40deg;
+  --end: -118deg;
+  --still-top: 36%;
+  left: auto;
+  right: 2.5%;
+}
+.track:nth-child(3) {
+  --size: clamp(145px, 17vw, 245px);
+  --delay: -10s;
+  --drift: -25px;
+  --start: 16deg;
+  --middle: -28deg;
+  --end: -95deg;
+  --still-top: 54%;
+  left: 8%;
+}
+.track:nth-child(4) {
+  --size: clamp(150px, 18vw, 260px);
+  --delay: -14s;
+  --drift: 28px;
+  --start: -22deg;
+  --middle: 42deg;
+  --end: 128deg;
+  --still-top: -4%;
+  left: auto;
+  right: 8%;
+}
+.tumble {
+  width: 100%;
+  animation: tumble var(--duration) var(--delay) linear infinite;
+  will-change: transform;
+}
+.tumble img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 24px #0009) drop-shadow(0 0 3px #00befe55);
+}
+.layer[data-paused='true'] .track,
+.layer[data-paused='true'] .tumble { animation-play-state: paused; }
+.control:focus-visible { z-index: 5; right: 20px; bottom: 0; }
+@keyframes fall {
+  /* Reset only after the entire can has passed the video's bottom edge. */
+  0% { transform: translate3d(0, calc(-1.5 * var(--size)), 0); }
+  100% { transform: translate3d(var(--drift), calc(100% + var(--size)), 0); }
+}
+@keyframes tumble {
+  0% { transform: rotate(var(--start)) rotateY(-14deg) rotateX(10deg); }
+  50% { transform: rotate(var(--middle)) rotateY(18deg) rotateX(-12deg); }
+  100% { transform: rotate(var(--end)) rotateY(-10deg) rotateX(14deg); }
+}
+@media (max-width: 1000px) {
+  .track { left: -3%; }
+  .track:nth-child(2) { right: -3%; }
+  .track:nth-child(3) { left: 1%; }
+  .track:nth-child(4) { right: 1%; }
+}
+@media (max-width: 600px) {
+  .track { --size: 32vw; --drift: 14px; left: -5%; }
+  /* Three evenly spaced phases when the fourth can is hidden on phones. */
+  .track:nth-child(2) { --size: 34vw; --delay: -7.333333s; --drift: -12px; right: -7%; }
+  .track:nth-child(3) { --size: 25vw; --delay: -12.666667s; --drift: 8px; left: -1%; }
+  .track:nth-child(4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; height: auto; top: var(--still-top); opacity: 1; transform: none; will-change: auto; }
+  .tumble { animation: none; transform: rotate(var(--start)); will-change: auto; }
+  .control { display: none; }
+}

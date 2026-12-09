@@ -1,0 +1,57 @@
+.page { --surface-canvas: #080f14; --font-body: var(--body); position: relative; isolation: isolate; overflow: clip; background: var(--surface-canvas); color: #fff; font: 450 16px/1.65 var(--font-body), Arial, sans-serif; --edge: clamp(22px, 5vw, 88px); }
+.page * { box-sizing: border-box; }
+.page > section { background-color: transparent; }
+.page h1, .page h2, .page h3, .page p { margin: 0; }
+.page h1, .page h2, .page h3 { font-family: var(--font-body), Arial, sans-serif; font-weight: 900; line-height: .98; letter-spacing: -.055em; text-transform: uppercase; }
+.page a { color: inherit; text-decoration: none; }
+.page svg { width: 22px; height: 22px; flex-shrink: 0; }
+.page :focus-visible { outline: 2px solid #78dfff; outline-offset: 5px; }
+.backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(180deg, transparent, #000 100px, #000 calc(100% - 160px), transparent); }
+.liquid { position: sticky; top: 0; height: 100svh; width: 100%; overflow: hidden; opacity: .75; }
+.liquid canvas { display: block; width: 100%; height: 100%; }
+.liquid::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(ellipse at 30% 45%, #00befe 0, #00557c 23%, transparent 58%); filter: blur(45px); animation: blueDrift 24s ease-in-out infinite alternate; }
+.liquid[data-ready="true"]::before { display: none; }
+.liquid:not([data-active="true"])::before { animation-play-state: paused; }
+.liquid::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #060d1340, transparent 35%, #060d1350); }
+@keyframes blueDrift { from { transform: translate(-5%, 0) scale(1); } to { transform: translate(12%, 8%) scale(1.16); } }
+.hero { position: relative; min-height: clamp(440px, 40vw, 560px); display: flex; align-items: center; max-width: 1680px; margin: auto; padding: 56px var(--edge) 40px; }
+.heroPhotos { position: absolute; top: 12px; bottom: 0; right: 0; width: 55%; overflow: hidden; mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+.heroTommy, .heroChristine { position: absolute; }
+.heroTommy { z-index: 1; width: 62%; max-width: 512px; height: 140%; left: 0; top: 0; }
+.heroChristine { width: 52%; height: 108%; right: 1%; top: 12%; }
+.heroPhotos img { object-fit: contain; }
+.heroCopy { position: relative; z-index: 2; width: 47%; }
+.page .eyebrow { display: flex; align-items: center; gap: 9px; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .13em; line-height: 1.5; }
+.hero h1 { font-size: clamp(56px, 5.8vw, 98px); }
+.hero h1 span, .join h2 span { color: #7cddff; }
+.page .intro { margin-top: 24px; color: #fff; font-size: clamp(15px, 1.4vw, 19px); }
+.roster { max-width: 1500px; padding: 32px var(--edge) 90px; margin: auto; scroll-margin-top: 98px; }
+.sectionHeading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 30px; margin-bottom: 42px; }
+.sectionHeading h2 { font-size: clamp(30px, 3.9vw, 56px); }
+.sectionHeading h2 span { color: #fff; }
+.teamInstagram { display: inline-flex; align-items: center; max-width: 100%; min-height: 48px; font-size: 30px; font-weight: 850; line-height: 1.25; letter-spacing: -.025em; color: #00befe !important; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px 28px; }
+.athlete { min-width: 0; scroll-margin-top: 100px; }
+.portrait { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: #00b9eb; border-radius: 3px; }
+.portrait img { object-fit: cover; transition: transform .6s ease; }
+.cardCopy { padding-top: 21px; }
+.page .discipline { display: flex; gap: 13px; align-items: center; font-size: 10px; font-weight: 700; color: #7dd5f6; letter-spacing: .07em; text-transform: uppercase; }
+.cardCopy h3 { font-size: clamp(22px, 2.15vw, 31px); line-height: 1.1; margin-top: 8px; letter-spacing: -.04em; }
+.page .nickname { margin-top: 8px; color: #7dd5f6; font-size: 12px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.page .bio { margin-top: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 500; line-height: 1.65; letter-spacing: .005em; color: #fff; max-width: 40ch; }
+.instagram { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 18px; font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; }
+.instagram svg { width: 32px; height: 32px; color: #46d4ff; }
+.nextUp { position: relative; align-self: center; padding: 30px 12px 30px 30px; }
+.slashes { display: block; font-size: 82px; line-height: 1; font-weight: 900; color: #37ccff; letter-spacing: -.13em; margin-bottom: 25px; }
+.nextUp h3 { font-size: clamp(36px, 4vw, 60px); margin-top: 14px; }
+.nextUp h3 span { color: #58d1ff; }
+.join { position: relative; text-align: center; padding: 100px var(--edge) 120px; background: none; }
+.join h2 { font-size: clamp(38px, 6.4vw, 90px); }
+.join > p:not(.eyebrow) { font-size: 15px; color: #fff; margin-top: 25px; }
+.apply { display: flex; align-items: center; justify-content: center; max-width: 270px; margin: 30px auto 0; border: 0; border-radius: 6px; background: #55d3ff; padding: 17px 24px; color: #06121b !important; font-size: 22px; font-weight: 900; text-transform: uppercase; }
+.signIn, .programLink { display: block; width: fit-content; min-height: 44px; margin: 14px auto 0; padding: 12px 6px; font-size: 11px; color: #fff !important; }
+.programLink { margin-top: 0; text-decoration: underline !important; text-underline-offset: 4px; }
+@media (hover: hover) { .portrait:hover img { transform: scale(1.035); } .instagram:hover, .teamInstagram:hover, .signIn:hover { color: #7be0ff !important; } .apply:hover { background: #a2eaff; } }
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 22px; } .hero { min-height: 390px; } .hero h1 { font-size: clamp(40px, 5.8vw, 56px); } .sectionHeading { align-items: flex-start; } .teamInstagram { font-size: 26px; } .nextUp h3 { font-size: 48px; } }
+@media (max-width: 600px) { .hero { flex-direction: column; align-items: stretch; gap: 28px; min-height: 0; padding-top: 32px; padding-bottom: 16px; } .heroCopy { width: 100%; order: -1; } .hero h1 { font-size: clamp(47px, 11.8vw, 70px); } .hero .intro { margin-top: 18px; font-size: 16px; } .heroPhotos { position: relative; inset: auto; width: calc(100% + 24px); height: clamp(280px, 86vw, 360px); margin-inline: -12px; flex-shrink: 0; } .roster { padding-top: 16px; padding-bottom: 40px; } .sectionHeading { display: block; margin-bottom: 28px; } .teamInstagram { margin-top: 18px; font-size: 24px; } .grid { grid-template-columns: 1fr; gap: 40px; } .cardCopy h3 { font-size: 28px; } .bio { max-width: none; } .nextUp { padding: 25px 0 10px; } .slashes { font-size: 62px; } .nextUp h3 { font-size: 48px; } .join { padding-top: 70px; padding-bottom: 80px; } .join h2 { font-size: clamp(35px, 8.3vw, 49px); } .join > p:not(.eyebrow) { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .liquid::before { animation: none; } .portrait img { transition: none; } }

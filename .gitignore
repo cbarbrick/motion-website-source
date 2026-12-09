@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+output/
+coverage/
+.support-local/
+.playwright-cli/
+*.tsbuildinfo
+*.log
+.DS_Store
+supabase/.temp/

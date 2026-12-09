@@ -1,0 +1,92 @@
+[
+  {
+    "name": "presentation-box-v2",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "width": 3072,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "presentation-box-v2-4096.png"
+  },
+  {
+    "name": "black-mafia-hat-no-sticker",
+    "sourceWidth": 1254,
+    "sourceHeight": 1254,
+    "width": 4096,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "black-mafia-hat-no-sticker-4096.png"
+  },
+  {
+    "name": "mint-sleeve-v2",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "width": 3072,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "mint-sleeve-v2-4096.png"
+  },
+  {
+    "name": "blue-raspberry-sleeve-v2",
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "width": 3072,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "blue-raspberry-sleeve-v2-4096.png"
+  },
+  {
+    "name": "mango-sleeve-v2",
+    "sourceWidth": 1024,
+    "sourceHeight": 1536,
+    "width": 2731,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "mango-sleeve-v2-4096.png"
+  },
+  {
+    "name": "regular-motion-chain",
+    "sourceWidth": 1024,
+    "sourceHeight": 1536,
+    "width": 2731,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "regular-motion-chain-4096.png"
+  },
+  {
+    "name": "charcoal-mafia-shirt-back",
+    "sourceWidth": 1254,
+    "sourceHeight": 1254,
+    "width": 4096,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "charcoal-mafia-shirt-back-4096.png"
+  },
+  {
+    "name": "mafia-sticker-pack",
+    "sourceWidth": 1254,
+    "sourceHeight": 1254,
+    "width": 4096,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "mafia-sticker-pack-4096.png"
+  },
+  {
+    "name": "diamond-prize-chain",
+    "sourceWidth": 1024,
+    "sourceHeight": 1536,
+    "width": 2731,
+    "height": 4096,
+    "alpha": true,
+    "upscaled": true,
+    "file": "diamond-prize-chain-4096.png"
+  }
+]

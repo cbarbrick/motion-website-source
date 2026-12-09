@@ -1,0 +1,149 @@
+/* Public storefront surfaces. Keep form boundaries, selection indicators and
+   supplement-facts rules distinct; decorative divisions use light and space. */
+:root {
+  --surface-canvas: #080e13;
+  --surface-fade: linear-gradient(
+    180deg,
+    var(--surface-canvas),
+    transparent 22%,
+    transparent 78%,
+    var(--surface-canvas)
+  );
+  --surface-divider: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    #87cce014,
+    transparent
+  );
+  --surface-divider-bottom: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    #87cce014,
+    transparent
+  );
+  --surface-wash: radial-gradient(ellipse at 50% 50%, #0c354653, transparent 70%);
+}
+
+/* The sticky navigation falls gently into the page instead of drawing a rule. */
+header.mc-header {
+  border-bottom: 0;
+  box-shadow: none;
+}
+header.mc-header::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 24px;
+  background: linear-gradient(#0e1419e6, #0e141900);
+  pointer-events: none;
+}
+.mc-mobile-menu {
+  border-top: 0;
+  background: linear-gradient(#0e1419, #0a151e);
+}
+.mc-mobile-menu a {
+  border-bottom: 0;
+}
+.me-home .me-deadline .mc-clock {
+  border-top: 0;
+}
+
+/* Shared chrome and home-page details. */
+footer.mc-footer {
+  border-top: 0;
+  background: var(--surface-fade), var(--surface-wash), var(--surface-canvas);
+}
+.mc-footer-bottom,
+.me-entry-steps li,
+.me-final > span:last-child {
+  border-top: 0;
+  background: var(--surface-divider) top center / 100% 24px no-repeat;
+}
+.me-faq-list {
+  border-top: 0;
+}
+.me-faq-list details {
+  border-bottom: 0;
+  background: var(--surface-divider) top center / 100% 24px no-repeat;
+}
+
+/* Product, capsule, merch, creator and journal pages share one canvas. */
+.mc-legacy-page {
+  background:
+    var(--surface-fade),
+    radial-gradient(ellipse at 76% 8%, #0079a221, transparent 36%),
+    var(--surface-canvas);
+}
+.mc-legacy-page section {
+  background-color: transparent;
+}
+.mc-legacy-page :is(
+  .sec.alt, .proof, .problem, .steps, .offer, .reviews, .capture,
+  .logic, .absorb, .origin, .ops, .numbers, .perks, .why, .contact,
+  .pdp-proof, .tbar, .swag-hero, .swag-trust, .home-stage,
+  .shop-steve-hero, .steve-hero, .steve-about, .steve-merch,
+  .merch-related, .gw-band, .gw-legal, .gwinfo, .cr-proof
+) {
+  border-block: 0;
+  background: var(--surface-wash);
+}
+.mc-legacy-page :is(
+  .bcard, .blend, .news-card, .catalog-availability,
+  .article-head, .article-faq, .article-disclaimer,
+  .merch-trust-row, .merch-shipnote, .home-pcard-mini,
+  .home-pcard-pillars, .cr-collab, .cr-can-mini, .gwinfo-rows,
+  .gwinfo-rows > *, .faqcat h2
+) {
+  border-block: 0;
+  background: var(--surface-divider) top center / 100% 24px no-repeat;
+}
+.mc-legacy-page .cr-proof-item {
+  border-right: 0;
+}
+.mc-legacy-page :is(.swag-tile, .bundle, .rsum, .stacklist .ing) {
+  border: 0;
+  background: radial-gradient(ellipse at 30% 25%, #12384a70, #0b182466);
+}
+.mc-legacy-page :is(
+  .q, .scard, .step, .rev, .article-cta, .article-related-card,
+  .cr-reason, .upsell-card, .wform, .ladder, .gwinfo-card,
+  .gwinfo-mult, .gw-strip, .first-deal
+) {
+  border: 0;
+  background: radial-gradient(ellipse at 30% 25%, #12384a70, #0b182466);
+}
+.mc-legacy-page :is(.cr-quote, .steve-quote) {
+  border-left: 0;
+}
+.mc-legacy-page .home-pcard-mini li,
+.mc-legacy-page .cr-can-mini li,
+.mc-legacy-page .gwinfo-mult-grid > div {
+  border-right: 0;
+}
+.mc-legacy-page .sub-marquee {
+  border-block: 0;
+  background: var(--surface-wash);
+}
+
+/* Drawer and help separators keep their structure without a hard outline. */
+.cart-panel {
+  border-left: 0;
+}
+.cart-head,
+.cart-line,
+.mh-switch {
+  border-bottom: 0;
+  background: var(--surface-divider-bottom) bottom center / 100% 24px no-repeat;
+}
+.cart-foot {
+  border-top: 0;
+  background: var(--surface-divider) top center / 100% 24px no-repeat;
+}
+.cart-cap,
+.mh-dialog,
+.wl-card {
+  border: 0;
+}
+.mc-mobile-offer,
+.mc-legacy-page .stickybar {
+  border-top: 0;
+  box-shadow: 0 -12px 32px #06111bd9;
+}

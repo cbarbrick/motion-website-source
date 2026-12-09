@@ -1,0 +1,18 @@
+.facts { --facts-gap: clamp(40px, 5vw, 72px); position: relative; overflow: hidden; color: #000; background: #00befe; }
+.track { display: flex; width: max-content; animation: factsScroll 18s linear infinite; }
+.facts:hover .track { animation-play-state: paused; }
+.group { display: flex; justify-content: space-around; gap: var(--facts-gap); flex-shrink: 0; width: max-content; min-width: 100vw; padding: 8px calc(var(--facts-gap) / 2); }
+.group > div { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 3px; text-align: center; }
+.facts strong { font-size: clamp(24px, 2.1vw, 30px); font-weight: 900; line-height: 1; letter-spacing: -.045em; }
+.facts strong small { font-size: 11px; font-weight: 800; margin-left: 3px; letter-spacing: 0; }
+.facts span { font-size: 12px; font-weight: 800; line-height: 1.25; letter-spacing: .035em; white-space: nowrap; }
+@keyframes factsScroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; width: 100%; }
+  .group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; min-width: 0; gap: 24px; padding-inline: clamp(22px, 4.5vw, 84px); }
+  .group[aria-hidden='true'] { display: none; }
+  .facts span { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .group { grid-template-columns: 1fr 1fr; gap: 30px 22px; }
+}

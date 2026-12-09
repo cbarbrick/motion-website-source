@@ -1,0 +1,68 @@
+.section.section { max-width: 1540px; margin: 0 auto; padding: 52px var(--shop-edge) 64px; scroll-margin-top: 110px; color: #fff; }
+.heading { display: flex; justify-content: space-between; align-items: end; gap: 28px; }
+.section .eyebrow { margin-bottom: 12px; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+.section h2 { font-size: clamp(36px, 4.4vw, 66px); font-weight: 900; line-height: .98; }
+.section.section h2 span { color: #fff; }
+.section .intro { color: #fff; font-size: 16px; font-weight: 650; line-height: 1.6; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 18px; }
+.filters button { display: flex; justify-content: center; align-items: center; min-height: 52px; padding: 12px 23px; border: 1px solid #427085; border-radius: 8px; background: #0d202b; color: #fff; font-size: 16px; font-weight: 800; }
+.filters button[aria-pressed="true"] { color: #03141c; background: #00befe; border-color: #00befe; }
+.section .eligibility { color: #fff; font-size: 14px; font-weight: 600; line-height: 1.6; margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid:has(.pouch) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { min-width: 0; display: flex; flex-direction: column; border: 1px solid #31556a; border-radius: 16px; overflow: hidden; background: linear-gradient(145deg, #112633, #0a151d); }
+.image { display: block; height: clamp(210px, 22vw, 310px); background: #fff; padding: 12px; }
+.image > span { width: 100%; height: 100%; aspect-ratio: auto; }
+.image img { width: 100%; height: 100%; object-fit: contain; }
+.body { display: flex; flex: 1; flex-direction: column; align-items: stretch; padding: 24px; gap: 16px; }
+.section .kind { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #fff; }
+.section h3 { margin: 0; color: #fff; font: 850 clamp(22px, 2vw, 29px)/1.15 var(--font-body), Arial, sans-serif; letter-spacing: -.025em; }
+.section h3 a { text-decoration: none; }
+.price { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.price > strong { color: #fff; font-size: 28px; font-weight: 850; line-height: 1.1; }
+.price > strong small { font-size: 12px; font-weight: 650; white-space: nowrap; }
+.entries { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 18px 20px; border: 1px solid #63ddff66; border-radius: 10px; background: linear-gradient(110deg, #00befe1f, #00befe09); }
+.entries > strong { color: #63ddff; font-size: clamp(40px, 3.4vw, 52px); font-weight: 900; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.entries > span { color: #fff; font-size: clamp(18px, 1.5vw, 22px); font-weight: 850; line-height: 1.2; letter-spacing: .02em; }
+.entries > small { margin-top: 2px; color: #fff; font-size: 14px; font-weight: 650; line-height: 1.4; }
+.options { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.options legend { padding: 0; margin-bottom: 9px; font-size: 13px; color: #fff; font-weight: 700; }
+.options button { min-width: 44px; min-height: 44px; padding: 8px 13px; border-radius: 6px; border: 1px solid #507184; background: #081720; color: #fff; font-size: 14px; font-weight: 800; }
+.options button[aria-pressed="true"] { background: #b0edff; border-color: #b0edff; color: #051b24; }
+.options button:disabled { opacity: .45; text-decoration: line-through; }
+.section .terms { color: #fff; font-size: 13px; font-weight: 600; line-height: 1.6; }
+.add { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; width: 100%; min-height: 54px; padding: 13px 18px; border: 0; border-radius: 7px; background: #00befe; color: #021620; font-size: 16px; font-weight: 850; }
+.add > span { font-size: 25px; line-height: 1; }
+.add:hover:not(:disabled), .bundle:hover:not(:disabled) { background: #a4ecff; }
+.add:disabled, .bundle:disabled { opacity: .65; }
+.pouchImage { flex: 0 0 240px; height: 240px; padding: 24px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #31556a80; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--pouch-color), transparent 82%), transparent 72%); }
+.pouchImage img { flex: 0 1 192px; width: 192px; height: 192px; min-width: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 50%; }
+.pouch .body { gap: 20px; }
+.pouchHeading { display: grid; gap: 8px; }
+.pouch .price { align-items: start; flex-direction: column; gap: 12px; }
+.pouch .price > strong { display: flex; align-items: baseline; gap: 8px; font-size: 32px; }
+.pouch .price > strong small { font-size: 13px; }
+.pouchTerms { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid #ffffff18; }
+.pouchTerms .terms { margin: 0; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 24px; }
+.footer a, .cartLink { font-size: 14px; font-weight: 750; color: #fff; }
+.bundle { min-height: 50px; padding: 13px 26px; border: 1px solid #6edcff; border-radius: 7px; background: #b0edff; color: #061b24; font-size: 16px; font-weight: 800; }
+.cartLink { padding: 10px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; margin-left: auto; }
+.feedback { min-height: 32px; padding-top: 14px; color: #fff; font-weight: 750; font-size: 15px; }
+.feedback button { margin-left: 12px; border: 1px solid #63ddff; border-radius: 6px; background: transparent; color: #fff; padding: 10px 14px; font: inherit; }
+.section .rules { padding-top: 18px; border-top: 1px solid #ffffff24; margin-top: 14px; max-width: 960px; color: #fff; font-size: 12px; line-height: 1.7; font-weight: 550; }
+.section .empty { padding: 28px 0; font-weight: 650; color: #fff; }
+@media (max-width: 900px) {
+  .heading { align-items: start; flex-direction: column; gap: 16px; }
+  .grid:has(.pouch) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .section.section { padding-block: 32px 44px; }
+  .grid, .grid:has(.pouch) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .filters { flex-wrap: nowrap; gap: 6px; }
+  .filters button { flex: 1; padding: 11px 10px; font-size: 13px; white-space: nowrap; }
+  .section h2 { font-size: clamp(34px, 9vw, 50px); }
+  .image { height: 230px; }
+  .body { padding: 20px; }
+  .bundle { width: 100%; }
+}

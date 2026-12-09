@@ -1,0 +1,52 @@
+.dialog { --heading:ArchivoBlack,Arial,sans-serif; margin:auto; color-scheme:dark; width:min(880px,calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 24px); padding:0; border:1px solid #334148; border-radius:4px; background:#080b0d; color:white; overflow:auto; box-shadow:0 30px 100px #000b; }
+.dialog::backdrop { background:#000b; backdrop-filter:blur(5px); }
+.shell { position:relative; display:grid; grid-template-columns:44% 56%; padding:36px; isolation:isolate; }
+.shell::before { content:''; position:absolute; z-index:-1; inset:0; background:radial-gradient(ellipse at 18% 50%,#00befe19,transparent 60%); pointer-events:none; }
+.close { position:absolute; right:10px; top:10px; width:44px; height:44px; border:1px solid #69777e; border-radius:50%; background:#10181d; color:#fff; font:30px/1 Arial,sans-serif; cursor:pointer; z-index:3; }
+.close:focus-visible,.copy a:focus-visible { outline:3px solid #00befe; outline-offset:4px; }
+.logo { position:absolute; top:30px; left:30px; width:160px; }
+.cans { position:relative; min-width:0; align-self:center; height:360px; }
+.cans img { position:absolute; width:90%; height:auto; filter:drop-shadow(0 20px 22px #000b); }
+.mint { z-index:1; top:0; left:-14%; transform:rotate(-14deg); }
+.mango { top:110px; left:14%; transform:rotate(13deg); }
+.copy { padding:16px 0 0 16px; }
+.eyebrow { margin:0 0 10px; color:#00befe; font-size:10px; letter-spacing:.2em; font-weight:800; }
+.copy h2 { margin:0 0 22px; font:700 clamp(32px,4.5vw,48px)/.98 var(--heading),Impact,sans-serif; letter-spacing:-.015em; }
+.once,.subscription { border-top:1px solid #374148; padding:15px 0; }
+.once p,.subscription p { margin:0 0 12px; }
+.copy strong { display:block; font:700 42px/.95 var(--heading),Impact,sans-serif; letter-spacing:-.02em; }
+.copy span { display:block; font-size:13px; font-weight:800; margin-top:6px; }
+.once strong { color:#59e2ba; }
+.subscription strong { color:#ff9b3c; }
+.copy a { display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; color:#080b0d; background:#59e2ba; border-radius:2px; font-weight:800; font-size:14px; text-decoration:none; }
+.subscription a { background:#ff9b3c; margin-top:12px; }
+.subscription small { display:block; font-size:12px; line-height:1.45; color:#e1e5e7; }
+.fine { margin:0; color:#acb8be; font-size:10px; line-height:1.4; }
+.dialog[open] .mint { animation:mintEnter .7s cubic-bezier(.2,.7,.2,1) both; }
+.dialog[open] .mango { animation:mangoEnter .7s .1s cubic-bezier(.2,.7,.2,1) both; }
+.dialog[open] .copy { animation:copyEnter .4s .5s ease-out both; }
+@keyframes mintEnter { from { opacity:0; transform:translate(-35px,35px) rotate(-23deg); } to { opacity:1; transform:rotate(-14deg); } }
+@keyframes mangoEnter { from { opacity:0; transform:translate(35px,35px) rotate(23deg); } to { opacity:1; transform:rotate(13deg); } }
+@keyframes copyEnter { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:640px) {
+ .dialog { width:calc(100vw - 20px); }
+ .shell { display:block; padding:17px 21px 15px; }
+ .logo { top:19px; left:21px; width:125px; }
+ .close { right:8px; top:8px; }
+ .cans { height:112px; width:210px; margin:32px auto 0; }
+ .cans img { width:123px; }
+ .mint { top:0; left:8px; }.mango { top:3px; left:83px; }
+ .copy { padding:0; text-align:center; }
+ .eyebrow { display:none; }
+ .copy h2 { font-size:27px; margin:2px 0 12px; }.copy h2 br { display:none; }
+ .once,.subscription { padding:11px 0; }.once p,.subscription p { margin-bottom:9px; }
+ .copy strong { font-size:36px; }.copy span { font-size:11px; margin-top:4px; }
+ .subscription small { font-size:11px; line-height:1.35; }.subscription a { margin-top:9px; }
+ .fine { font-size:9px; }
+}
+@media(max-height:650px) and (max-width:640px) {
+ .cans { height:81px; margin-top:31px; }.cans img { width:100px; }.mango { left:100px; }
+ .copy h2 { font-size:24px; margin-bottom:8px; }.copy strong { font-size:32px; }
+ .once,.subscription { padding:8px 0; }.shell { padding-bottom:10px; }
+}
+@media(prefers-reduced-motion:reduce) { .dialog[open] .mint,.dialog[open] .mango,.dialog[open] .copy { animation:none; } }

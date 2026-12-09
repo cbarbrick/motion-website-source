@@ -1,0 +1,9 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: radial-gradient(ellipse at 50% 53%, color-mix(in srgb, var(--flavor, var(--shop-accent, #00befe)) 20%, transparent), transparent 68%);
+}

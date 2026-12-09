@@ -1,0 +1,31 @@
+.banner { position: fixed; z-index: 1000; inset: auto 16px 12px auto; width: min(960px, calc(100% - 240px)); margin: auto; display: flex; align-items: center; gap: 18px; padding: 14px 16px; color: #fff; background: #101e28; border: 1px solid #3b5362; border-radius: 12px; box-shadow: 0 6px 24px #0006; max-height: 80dvh; overflow-y: auto; font: 400 13px/1.45 var(--font-body), Arial, sans-serif; }
+.copy { flex: 1 1 400px; min-width: 0; }
+.banner h2 { margin: 0 0 4px; font: 750 14px/1.25 var(--font-body), Arial, sans-serif; }
+.banner p { margin: 0; color: #edf3f7; }
+.banner a { color: #a5e4ff; text-underline-offset: 3px; }
+.actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.actions button { min-height: 44px; border: 1px solid #e1edf5; border-radius: 8px; padding: 10px 13px; color: #fff; font: 750 12px/1.25 var(--font-body), Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+.actions .accept { background: #57c5fa; color: #07141c; border-color: #57c5fa; box-shadow: 0 0 0 1px #57c5fa30; }
+.actions .accept:hover { background: #8edbff; border-color: #8edbff; }
+.actions .reject { background: #152a38; }
+.actions .reject:hover, .actions .settings:hover { background: #294656; }
+.actions .settings { background: transparent; border-color: #829aa9; }
+.banner :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.expanded { flex-wrap: wrap; }
+.expanded .actions { margin-left: auto; }
+.options { flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.options label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.options input { width: 20px; height: 20px; margin-top: 3px; accent-color: #57c5fa; flex-shrink: 0; }
+.options strong, .options span { display: block; }
+.options strong { margin-bottom: 3px; color: #fff; }
+.options span { color: #edf3f7; }
+.banner .signal { margin-top: 5px; color: #a4edc9; }
+@media(max-width: 900px) {
+  .banner { inset: auto 8px max(8px, env(safe-area-inset-bottom)); width: auto; flex-wrap: wrap; padding: 12px; gap: 10px; }
+  .copy { flex-basis: 100%; }
+  .actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
+  .actions button { padding: 10px 9px; }
+  .options { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media(max-width: 360px) { .actions button { padding-inline: 4px; } }

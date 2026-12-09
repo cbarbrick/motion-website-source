@@ -1,0 +1,32 @@
+.heroButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, clamp(370px, 38vw, 540px));
+  min-height: 82px;
+  padding: 20px 24px;
+  border: 1px solid #ffffffb3;
+  border-bottom: 4px solid #00befe;
+  border-radius: 3px;
+  background: #f2f7fa;
+  font: 400 clamp(26px, 3vw, 38px)/1.05 var(--font-campaign-heading), sans-serif;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 6px 20px #0003;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+/* Keep the CTA text dark above the homepage's inherited link-color rule. */
+.heroButton:any-link { color: #07131b; }
+.heroButton:hover { background: #d6f2ff; border-color: #d6f2ff; border-bottom-color: #00befe; transform: translateY(-2px); }
+.heroButton:active { transform: translateY(0); }
+.heroButton:focus-visible { outline: 3px solid #60d7ff; outline-offset: 5px; }
+@media (max-width: 700px) {
+  .heroButton { width: min(100%, 300px); min-height: 64px; padding: 16px 12px; font-size: clamp(21px, 6vw, 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroButton { transition: none; }
+  .heroButton:hover { transform: none; }
+}

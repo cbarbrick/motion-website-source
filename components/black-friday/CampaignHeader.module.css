@@ -1,0 +1,55 @@
+.header { position: sticky; top: 0; z-index: 20; background: #0e1419f5; color: #fff; border-bottom: 1px solid #ffffff15; backdrop-filter: blur(18px); }
+.bar { max-width: 1800px; height: 86px; margin: auto; padding: 0 4%; display: flex; align-items: center; gap: 32px; }
+.logo { display: block; flex: none; }
+.desktop { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 2vw, 30px); flex: 1; }
+.topLink { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0; color: #fff; font: 800 12px/1.4 var(--body); text-transform: uppercase; white-space: nowrap; }
+.topLink[aria-current], .topLink[aria-expanded='true'], .topLink[data-active] { color: var(--blue); }
+.dropdown { position: relative; }
+.panel { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 1; width: 280px; padding: 12px; border-radius: 10px; background: linear-gradient(145deg, #102432, #0a141e 70%); box-shadow: 0 20px 50px #0009; }
+.dropdown:last-child .panel { left: auto; right: 0; transform: none; }
+.panel a { display: block; min-height: 48px; padding: 12px; border-radius: 5px; font-size: 13px; font-weight: 800; }
+.panel a[aria-current] { color: #7fddff; background: #6acfff13; }
+.panel small { display: block; margin-top: 3px; color: #e2e9ed; font-size: 11px; line-height: 1.5; font-weight: 400; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.updates { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.iconButton { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px; border-radius: 5px; color: #fff; }
+.iconButton svg { width: 23px; height: 23px; flex: none; }
+.iconButton span { font-size: 11px; font-weight: 800; }
+.menuButton, .mobile { display: none; }
+@media (hover: hover) {
+  .topLink:hover, .updates:hover { color: #7fddff; }
+  .panel a:hover, .iconButton:hover { background: #6acfff13; color: #7fddff; }
+}
+@media (max-width: 1200px) {
+  .bar { height: 76px; justify-content: space-between; gap: 20px; }
+  .desktop { display: none; }
+  .menuButton { display: inline-flex; }
+  .mobile { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 115px); overflow-y: auto; overscroll-behavior: contain; padding: 18px 5% 28px; background: #0b141c; border-top: 1px solid #ffffff20; box-shadow: 0 20px 35px #0008; }
+  .mobile a { display: block; min-height: 44px; padding: 12px 0; font-weight: 800; }
+  .mobilePrimary a { font-size: 15px; text-transform: uppercase; border-bottom: 1px solid #ffffff18; }
+  .mobile a[aria-current] { color: var(--blue); }
+  .mobileGroup { margin-top: 22px; }
+  .mobileGroup > p { color: #7dcce8; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .mobileGroup a { font-size: 13px; padding-block: 10px; }
+  .mobileGroup small { display: block; font-size: 11px; font-weight: 400; color: #c5d2da; margin-top: 3px; }
+  .mobileUpdates { width: 100%; min-height: 52px; margin-top: 24px; padding: 14px; background: var(--blue); color: #071115; font-size: 16px; font-weight: 900; text-transform: uppercase; }
+}
+@media (min-width: 761px) and (max-width: 1200px) {
+  .bar { display: grid; grid-template-columns: 1fr auto; height: auto; min-height: 112px; gap: 4px 20px; padding-block: 10px 4px; }
+  .logo { grid-column: 1; grid-row: 1; }
+  .actions { grid-column: 2; grid-row: 1; }
+  .desktop { display: flex; grid-column: 1 / -1; grid-row: 2; gap: clamp(24px, 4vw, 48px); }
+  .menuButton, .mobile { display: none; }
+}
+@media (max-width: 760px) {
+  .bar { height: 68px; padding-inline: 18px; gap: 10px; }
+  .logo :global(.bf-logo-crop) { width: 136px; }
+  .actions { gap: 0; }
+  .updates { display: none; }
+  .mobile { max-height: calc(100dvh - 110px); }
+}
+@media (max-width: 360px) {
+  .bar { padding-inline: 12px; gap: 6px; }
+  .logo :global(.bf-logo-crop) { width: 112px; }
+  .iconButton { padding-inline: 7px; }
+}

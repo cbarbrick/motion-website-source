@@ -1,0 +1,76 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(35px, 5vw, 90px);
+  max-width: 1920px;
+  margin-inline: auto;
+  padding: clamp(38px, 5vw, 80px) var(--edge) 0;
+  background: var(--surface-fade), radial-gradient(ellipse at 77% 36%, #006ba347, transparent 62%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, #047cac18, transparent 70%);
+  pointer-events: none;
+}
+.heading { grid-column: 1; grid-row: 1; min-width: 0; }
+.hero .kicker { font-size: clamp(20px, 2.05vw, 32px); color: #fff; font-weight: 750; letter-spacing: .055em; }
+.kicker strong { color: #36ceff; }
+.hero .title { margin: 22px 0 0; line-height: .88; letter-spacing: -.065em; }
+.hero .title > span { display: block; color: #fff; font-size: clamp(30px, 3.8vw, 68px); letter-spacing: .015em; }
+.title > strong { display: block; margin-top: 15px; font-size: clamp(100px, 12.3vw, 210px); font-weight: inherit; }
+.period { color: #05c5fb; }
+.feature { grid-column: 2; grid-row: 1 / 3; min-width: 0; margin: 0; align-self: start; display: flex; flex-direction: column; }
+.photo { position: relative; overflow: hidden; background: #0c2940; border-radius: 4px; }
+.photo > img { display: block; width: 100%; height: auto; }
+.entry { grid-column: 1; grid-row: 2; align-self: start; min-width: 0; padding-top: 34px; }
+.hero .enterButton { display: flex; justify-content: center; text-align: center; align-items: center; gap: 18px; width: 100%; min-height: 98px; padding: 25px 28px; border: 0; border-radius: 16px; color: #03131e; background: linear-gradient(115deg, #61e2ff, #00befe 78%); box-shadow: 0 14px 45px #00befe20; text-decoration: none; font: 400 clamp(20px, 2vw, 32px)/1.2 var(--font-campaign-heading), sans-serif; letter-spacing: -.02em; transition: transform .2s, box-shadow .2s; }
+.enterButton:hover { transform: translateY(-2px); box-shadow: 0 18px 50px #00befe38; }
+.urgency { text-align: center; padding-top: 30px; }
+.hero .hurry { color: #fff; font-size: clamp(18px, 1.6vw, 24px); font-weight: 750; letter-spacing: .1em; }
+.hero .urgency :global(.mc-clock) { display: flex; justify-content: center; gap: clamp(20px, 2.5vw, 40px); margin: 18px auto 20px; }
+.hero .urgency :global(.mc-clock) > div { min-width: 48px; }
+.hero .urgency :global(.mc-clock) strong { font: 700 clamp(42px, 4.6vw, 74px)/1 var(--font-body), sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.055em; color: #fff; }
+.hero .urgency :global(.mc-clock) span { font: 650 9px/1.5 var(--font-body), sans-serif; letter-spacing: .14em; color: #fff; margin-top: 9px; }
+.hero .urgency :global(.mc-clock) > div:not(:last-child)::after { top: 6px; right: calc(clamp(20px, 2.5vw, 40px) / -2 - 3px); font: 400 25px/1 var(--font-body), sans-serif; color: #3e8ba9; }
+.hero .winLine { font-size: 11px; color: #fff; letter-spacing: .12em; line-height: 1.8; }
+.winLine strong { font-size: clamp(16px, 1.5vw, 23px); color: #fff; font-weight: 800; letter-spacing: .02em; }
+.hero .endDate { margin-top: 10px; color: #fff; font-size: 11px; }
+.hero .legal { text-align: center; font-size: 12px; margin-top: 20px; color: #fff; }
+.legal a { text-underline-offset: 3px; }
+@media (min-width: 1500px) {
+  .entry { padding-top: 45px; }
+  .urgency { padding-top: 35px; }
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .hero { column-gap: 30px; padding-inline: 30px; }
+  .hero .enterButton { padding-inline: 18px; font-size: 17px; min-height: 85px; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; padding: 32px 24px 0; }
+  .heading { text-align: center; }
+  .hero .kicker { font-size: clamp(18px, 5vw, 28px); }
+  .hero .title { margin-top: 18px; }
+  .hero .title > span { font-size: clamp(26px, 7.5vw, 52px); }
+  .title > strong { margin-top: 12px; font-size: clamp(80px, 25vw, 175px); }
+  .feature { grid-column: 1; grid-row: 2; margin-top: 26px; }
+  .entry { grid-row: 3; padding-top: 25px; }
+  .hero .enterButton { min-height: 90px; padding: 22px 20px; font-size: clamp(18px, 4.7vw, 26px); border-radius: 14px; gap: 12px; }
+  .enterButton svg { width: 24px; height: 24px; }
+  .urgency { padding-top: 27px; }
+  .hero .hurry { font-size: clamp(16px, 4.5vw, 20px); }
+  .hero .urgency :global(.mc-clock) { gap: 22px; margin-top: 20px; }
+  .hero .urgency :global(.mc-clock) > div { min-width: 42px; }
+  .hero .urgency :global(.mc-clock) strong { font-size: clamp(39px, 11.8vw, 62px); }
+  .hero .urgency :global(.mc-clock) > div:not(:last-child)::after { right: -14px; font-size: 22px; top: 5px; }
+  .winLine strong { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .enterButton { transition: none; }
+  .enterButton:hover { transform: none; }
+}

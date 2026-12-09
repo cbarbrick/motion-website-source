@@ -1,0 +1,32 @@
+.section { padding: 24px 0; scroll-margin-top: 120px; }
+.card { min-width: 0; }
+.card :global(.swag-card-body) { min-height: 90.4px; }
+.card:focus-visible { outline: 3px solid #67d8ff; outline-offset: 4px; }
+.visual { position: relative; aspect-ratio: 1; flex-shrink: 0; overflow: hidden; background: #fff; }
+.visual > .imageCanvas { position: absolute; inset: 0; }
+.imageCanvas { width: 100%; height: 100%; padding: 6%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; }
+.imageCanvas > img { width: 100%; height: 100%; display: block; }
+.color { font: 450 14px/1.4 var(--font-body), sans-serif; color: #fff; }
+.detail { padding: 34px 0 70px; }
+.detail :global(.merch-gallery-main), .detail :global(.merch-thumb) { background: #fff; }
+.info { min-width: 0; }
+.info h1 { color: #fff; font-size: clamp(30px, 4vw, 48px); line-height: 1.1; margin: 18px 0; }
+.notice { margin: 28px 0; padding: 24px; background: #102b3b; border: 1px solid #416173; border-radius: 8px; }
+.notice h2 { font-size: 21px; margin: 0 0 12px; color: #fff; }
+.notice p { color: #fff; font-size: 15px; line-height: 1.6; margin: 0 0 18px; }
+.notice :global(.cap-form) { display: flex; flex-wrap: wrap; gap: 10px; }
+.notice :global(.cap-form input[type=email]) { flex: 1 1 190px; min-width: 0; min-height: 48px; color: #07131b; background: #f4f8fb; border: 1px solid #7393a6; border-radius: 4px; padding: 12px; }
+.notice :global(.cap-form input[type=email])::placeholder { color: #435d6a; }
+.notice :global(.cap-form button) { min-height: 48px; border-radius: 4px; color: #07131b; background: #67d8ff; font-weight: 750; }
+.notice :global(.form-disclosure) { flex-basis: 100%; font-size: 12px; margin: 2px 0 0; }
+.notice :global(.form-disclosure a) { text-decoration: underline; }
+.notice :global([role=alert]) { flex-basis: 100%; color: #ffc2b7; }
+.browse { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 12px 18px; background: #67d8ff; color: #07131b; border-radius: 4px; text-decoration: none; font-weight: 750; }
+.browse:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.details { padding-top: 20px; border-top: 1px solid #304653; }
+.details h2 { font-size: 20px; margin: 0 0 14px; }
+.details ul { padding-left: 20px; color: #fff; line-height: 1.8; }
+.caption { font-size: 13px; line-height: 1.5; color: #fff; margin: 12px 0 0; }
+@media (max-width: 760px) { .card :global(.swag-card-body) { min-height: 109.8px; } }
+@media (max-width: 500px) { .color { font-size: 12px; } .notice { padding: 20px 16px; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }

@@ -1,0 +1,89 @@
+.facts {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  color: #f8f9f7;
+}
+
+.facts:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+  padding: 24px 5vw;
+}
+
+.group[aria-hidden='true'] {
+  display: none;
+}
+
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 38px;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .075em;
+  white-space: nowrap;
+}
+
+.fact :global(.bf-slashes) {
+  flex: none;
+  margin: 0;
+  font-size: 14px;
+}
+
+.fact:last-child :global(.bf-slashes) {
+  display: none;
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .group, .fact { gap: 20px; }
+  .fact { font-size: 8px; }
+}
+
+@media (max-width: 760px) {
+  .track {
+    display: flex;
+    width: max-content;
+    animation: factsScroll 26s linear infinite;
+  }
+
+  .group, .group[aria-hidden='true'] {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 24px;
+    padding: 20px 0 20px 24px;
+  }
+
+  .fact {
+    gap: 24px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: .04em;
+  }
+
+  .fact:last-child :global(.bf-slashes) { display: inline-flex; }
+
+  .facts:hover .track,
+  .facts:focus-within .track,
+  .facts:active .track { animation-play-state: paused; }
+}
+
+@keyframes factsScroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .track { width: 100%; animation: none; }
+  .group { flex-direction: column; align-items: flex-start; gap: 14px; margin: auto; padding: 20px 24px; }
+  .group[aria-hidden='true'] { display: none; }
+  .fact { flex-direction: row-reverse; gap: 16px; }
+}

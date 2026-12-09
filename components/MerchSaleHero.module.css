@@ -1,0 +1,72 @@
+.hero {
+  --christmas-red: #c92332;
+  --christmas-green: #12452e;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  background: radial-gradient(ellipse at 72% 65%, #24583c 0, #0e3325 36%, #081f17 72%);
+  color: #fff;
+}
+.inner {
+  position: relative;
+  height: clamp(420px, 48vw, 620px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.copy { position: absolute; z-index: 1; top: 40px; left: 20%; width: 40%; container-type: inline-size; }
+.stampFrame { position: relative; max-width: 510px; margin: 0 auto; }
+.mistletoe { position: absolute; z-index: 2; width: 28%; height: auto; pointer-events: none; }
+.mistletoeTop { top: -4%; left: -15%; transform: rotate(-25deg); }
+.mistletoeBottom { bottom: -18%; right: -15%; transform: rotate(155deg); }
+.hero .stamp {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 510px;
+  margin: 0 auto;
+  border: 4px solid #fff;
+  background: var(--christmas-red);
+  color: #fff;
+  box-shadow: 6px 7px 0 var(--christmas-green), 10px 11px 0 var(--christmas-red);
+  text-align: center;
+  text-wrap: initial;
+  transform: rotate(-5deg);
+}
+.stamp::before { content: ''; position: absolute; z-index: -1; inset: 6px; border: 1px solid var(--christmas-green); }
+.kicker { display: block; padding: .22em .15em .25em; background: var(--christmas-green); font-family: var(--font-campaign-heading), Arial, sans-serif; font-weight: 400; line-height: 1.1; white-space: nowrap; letter-spacing: .01em; }
+.kicker { margin: -1px -1px 0; border-bottom: 4px solid #fff; font-size: clamp(22px, 7cqi, 39px); }
+.sale { display: block; padding: .04em 0 .08em; font-family: BlackFridayDisplay, Impact, sans-serif; font-size: clamp(90px, 30cqi, 164px); font-weight: 400; line-height: .98; letter-spacing: -.02em; -webkit-text-stroke: 1.5px var(--christmas-green); paint-order: stroke fill; text-shadow: 1px 1px 0 var(--christmas-green), 2px 2px 0 var(--christmas-green), 3px 3px 0 var(--christmas-green), 4px 4px 0 var(--christmas-green), 5px 5px 0 var(--christmas-green); transform: scaleX(1.28); }
+.hero .offer {
+  width: 100%;
+  max-width: 510px;
+  margin: 34px auto 0;
+  padding: 0;
+  color: #fff;
+  font-family: var(--font-campaign-heading), Arial, sans-serif;
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.05em;
+  text-align: center;
+}
+.offerDiscount { display: block; font-size: clamp(34px, 18cqi, 100px); white-space: nowrap; }
+.offerMerch { display: block; margin-top: .05em; font-size: clamp(48px, 25cqi, 140px); }
+.photo { position: absolute; inset: 0; margin: 0; }
+.photo > img { object-fit: contain; object-position: 90% bottom; }
+@media (max-width: 760px) {
+  .hero { mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }
+  .inner { height: clamp(360px, 70vw, 470px); }
+  .copy { top: 26px; left: 4%; width: 50%; }
+  .mistletoeTop { top: -10%; left: 0; }
+  .hero .stamp { border-width: 3px; box-shadow: 4px 5px 0 var(--christmas-green), 7px 8px 0 var(--christmas-red); }
+  .kicker { font-size: 7.4cqi; border-bottom-width: 3px; padding-block: .35em; }
+  .sale { font-size: 31cqi; -webkit-text-stroke-width: 1px; text-shadow: 1px 1px 0 var(--christmas-green), 2px 2px 0 var(--christmas-green), 3px 3px 0 var(--christmas-green); }
+  .hero .offer { margin-top: 24px; }
+  .offerDiscount { font-size: 18cqi; }
+  .offerMerch { font-size: 25cqi; }
+  .photo > img { object-position: 100% bottom; }
+}
+@media (max-width: 380px) {
+  .copy { width: 45%; }
+  .photo > img { object-position: calc(100% + 24px) bottom; }
+}

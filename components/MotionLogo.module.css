@@ -1,0 +1,8 @@
+.frame {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: var(--motion-logo-width);
+  max-width: 100%;
+  overflow: hidden;
+}
